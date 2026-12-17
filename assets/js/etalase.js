@@ -8,16 +8,29 @@
 "use strict";
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(reduced)return;
-var fine=window.matchMedia&&window.matchMedia("(pointer: fine)").matches;
+/* hanya perangkat mouse/trackpad asli; layar sentuh (HP/tablet) selalu
+   pakai scroll native yang sudah paling responsif */
+var fine=window.matchMedia&&window.matchMedia("(pointer: fine) and (hover: hover)").matches;
 var hasGsap=typeof window.gsap!=="undefined";
 var hasST=hasGsap&&typeof window.ScrollTrigger!=="undefined";
 var hasMotion=typeof window.Motion!=="undefined"&&typeof window.Motion.animate==="function";
 var lenis=null;
 
-/* --- Lenis smooth scroll (desktop saja; HP pakai scroll native) --- */
+/* --- Lenis smooth scroll (desktop saja; HP pakai scroll native) ---
+   Pakai lerp, BUKAN duration: mode duration menganimasikan tiap gerakan
+   roda mouse selama >1 detik sehingga scroll terasa lambat/tertinggal.
+   lerp 0.15 mengikuti input dengan rapat tapi tetap halus, dan multiplier
+   1 berarti jarak scroll sama persis dengan scroll native. */
 if(fine&&typeof window.Lenis!=="undefined"){
   try{
-    lenis=new window.Lenis({duration:1.05,smoothWheel:true});
+    lenis=new window.Lenis({
+      lerp:0.15,
+      smoothWheel:true,
+      wheelMultiplier:1,
+      touchMultiplier:1,
+      syncTouch:false
+    });
+    window.__lenis=lenis;
     if(hasST){
       lenis.on("scroll",window.ScrollTrigger.update);
       window.gsap.ticker.add(function(time){lenis.raf(time*1000)});
@@ -26,34 +39,30 @@ if(fine&&typeof window.Lenis!=="undefined"){
       var rafLoop=function(time){lenis.raf(time);requestAnimationFrame(rafLoop)};
       requestAnimationFrame(rafLoop);
     }
-  }catch(e){lenis=null}
+  }catch(e){lenis=null;window.__lenis=null}
 }
+/* perpindahan halaman/anchor ditangani router (memakai __lenis bila ada);
+   di sini cukup segarkan posisi ScrollTrigger saat balik ke katalog,
+   dan itu pun ditunda supaya tidak memblokir klik/scroll */
 document.addEventListener("click",function(e){
+  if(!hasST)return;
   var link=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
   if(!link)return;
-  var href=link.getAttribute("href");
-  setTimeout(function(){
-    if(lenis){
-      if(href==="#/"||href.indexOf("#/")===0){
-        lenis.scrollTo(0,{immediate:true});
-      }else{
-        var target=document.getElementById(href.slice(1));
-        if(target)lenis.scrollTo(target,{offset:-84,duration:1.1});
-      }
-    }
-    if(hasST)window.ScrollTrigger.refresh();
-  },30);
+  var href=link.getAttribute("href")||"";
+  if(href.indexOf("#/")===0&&href!=="#/")return; /* masuk halaman project */
+  setTimeout(function(){window.ScrollTrigger.refresh()},450);
 });
-var topBtn=document.getElementById("topBtn");
-if(topBtn&&lenis){
-  topBtn.addEventListener("click",function(){lenis.scrollTo(0,{duration:1.1})});
-}
 
 /* --- GSAP: intro hero + reveal etalase --- */
 if(hasGsap){
   var gsap=window.gsap;
   document.documentElement.classList.add("motion-on");
-  if(hasST)gsap.registerPlugin(window.ScrollTrigger);
+  if(hasST){
+    gsap.registerPlugin(window.ScrollTrigger);
+    /* bilah alamat HP yang muncul/hilang tidak perlu memicu refresh
+       (refresh = hitung ulang layout, sumber jank saat scroll) */
+    window.ScrollTrigger.config({ignoreMobileResize:true});
+  }
 
   var intro=gsap.timeline({defaults:{ease:"power3.out"}});
   intro
@@ -98,12 +107,14 @@ if(hasGsap){
         scrollTrigger:{trigger:row,start:"top 88%",once:true},
         defaults:{ease:"power3.out"}
       });
-      tl.from(row.querySelector(".no"),{x:-16,opacity:0,duration:.5})
-        .from(row.children[1],{y:24,opacity:0,duration:.65},"-=.32")
+      /* transform+opacity saja (compositor); clip-path memaksa repaint
+         tiap frame dan bikin scroll tersendat saat baris masuk layar */
+      tl.from(row.querySelector(".no"),{x:-16,opacity:0,duration:.45})
+        .from(row.children[1],{y:24,opacity:0,duration:.55},"-=.3")
         .from(row.querySelector(".preview"),{
-          clipPath:"inset(0 0 100% 0 round 16px)",scale:.965,duration:.8,clearProps:"clipPath,scale"
-        },"-=.45")
-        .from(row.querySelector(".row-cta"),{x:18,opacity:0,duration:.55,clearProps:"transform,opacity"},"-=.55");
+          y:26,opacity:0,scale:.97,duration:.6,clearProps:"transform,opacity"
+        },"-=.4")
+        .from(row.querySelector(".row-cta"),{x:18,opacity:0,duration:.5,clearProps:"transform,opacity"},"-=.5");
     });
 
     /* tentang: statement, skill, toolbox */
@@ -121,14 +132,17 @@ if(hasGsap){
       scrollTrigger:{trigger:".catalog-index",start:"top 86%",once:true}
     });
 
-    /* marquee miring halus mengikuti kecepatan scroll */
-    var skewTo=gsap.quickTo(".marquee","skewX",{duration:.35,ease:"power2.out"});
-    window.ScrollTrigger.create({
-      onUpdate:function(self){
-        var v=gsap.utils.clamp(-2.4,2.4,self.getVelocity()/-420);
-        skewTo(v);
-      }
-    });
+    /* marquee miring halus mengikuti kecepatan scroll — desktop saja,
+       di HP efek per-frame ini tidak sebanding dengan beban repaint-nya */
+    if(fine){
+      var skewTo=gsap.quickTo(".marquee","skewX",{duration:.35,ease:"power2.out"});
+      window.ScrollTrigger.create({
+        onUpdate:function(self){
+          var v=gsap.utils.clamp(-2.4,2.4,self.getVelocity()/-420);
+          skewTo(v);
+        }
+      });
+    }
 
     window.addEventListener("load",function(){window.ScrollTrigger.refresh()});
   }
@@ -162,21 +176,29 @@ if(hasMotion){
       var preview=row.querySelector(".preview");
       var play=row.querySelector(".play-btn");
       if(!preview)return;
+      /* gabungkan gerakan kursor per frame: pointermove bisa datang jauh
+         lebih sering dari refresh layar dan tiap animate() itu mahal */
+      var tiltQueued=false,tiltX=0,tiltY=0;
       row.addEventListener("pointermove",function(e){
-        var r=row.getBoundingClientRect();
-        var px=(e.clientX-r.left)/r.width-.5;
-        var py=(e.clientY-r.top)/r.height-.5;
-        animate(preview,{
-          transform:"rotateY("+(px*7).toFixed(2)+"deg) rotateX("+(-py*6).toFixed(2)+
-                    "deg) translateY(-3px) scale(1.02)"
-        },{duration:.4,easing:spring});
-        if(play){
-          animate(play,{
-            transform:"translate("+(-2+px*7).toFixed(1)+"px,"+(-2+py*5).toFixed(1)+
-                      "px) rotate(-1.5deg)"
+        tiltX=e.clientX;tiltY=e.clientY;
+        if(tiltQueued)return;tiltQueued=true;
+        requestAnimationFrame(function(){
+          tiltQueued=false;
+          var r=row.getBoundingClientRect();
+          var px=(tiltX-r.left)/r.width-.5;
+          var py=(tiltY-r.top)/r.height-.5;
+          animate(preview,{
+            transform:"rotateY("+(px*7).toFixed(2)+"deg) rotateX("+(-py*6).toFixed(2)+
+                      "deg) translateY(-3px) scale(1.02)"
           },{duration:.4,easing:spring});
-        }
-      });
+          if(play){
+            animate(play,{
+              transform:"translate("+(-2+px*7).toFixed(1)+"px,"+(-2+py*5).toFixed(1)+
+                        "px) rotate(-1.5deg)"
+            },{duration:.4,easing:spring});
+          }
+        });
+      },{passive:true});
       row.addEventListener("pointerleave",function(){
         animate(preview,{transform:"rotateY(0deg) rotateX(0deg) translateY(0px) scale(1)"},
           {duration:.5,easing:spring}).finished.then(function(){preview.style.transform=""});

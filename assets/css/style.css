@@ -13,7 +13,13 @@
     --grid:rgba(242,238,225,.07);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  /* scroll-behavior harus auto: kalau smooth, browser ikut menghaluskan
+     tiap langkah scroll Lenis sehingga scroll terasa berat/tertinggal.
+     Scroll halus untuk anchor diatur lewat JS (Lenis / behavior:"smooth"). */
+  html{scroll-behavior:auto}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-stopped{overflow:hidden}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -25,7 +31,11 @@
     content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
     background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
     background-size:44px 44px;
+    transform:translateZ(0); /* layer sendiri: grid tidak di-repaint saat scroll */
   }
+  /* animasi dekoratif di luar layar dijeda (diatur IntersectionObserver) */
+  .anim-off,.anim-off *, .anim-off::before,.anim-off::after,
+  .anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
   ::selection{background:var(--yellow);color:#16150f}
   button,input{font:inherit;color:inherit}
   button{min-height:40px;cursor:pointer}
@@ -35,8 +45,8 @@
   @media(max-width:640px){.wrap{width:calc(100% - 28px)}}
 
   /* scroll progress + cursor ring */
-  #progress{position:fixed;top:0;left:0;height:5px;width:0;background:var(--orange);z-index:90;border-bottom:1px solid var(--line)}
-  #cursor{position:fixed;width:34px;height:34px;border:2px solid var(--orange);border-radius:50%;pointer-events:none;z-index:95;transform:translate(-50%,-50%);transition:width .18s,height .18s,background .18s;display:none}
+  #progress{position:fixed;top:0;left:0;height:5px;width:100%;background:var(--orange);z-index:90;border-bottom:1px solid var(--line);transform:scaleX(0);transform-origin:0 50%}
+  #cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:2px solid var(--orange);border-radius:50%;pointer-events:none;z-index:95;transform:translate(-100px,-100px) translate(-50%,-50%);transition:width .18s,height .18s,background .18s;display:none;will-change:transform}
   @media(pointer:fine){#cursor{display:block}}
   #cursor.big{width:58px;height:58px;background:rgba(255,199,0,.25)}
 
