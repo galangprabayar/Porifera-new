@@ -913,3 +913,103 @@
     .index-row .preview{height:240px}
     @media(max-width:860px){.index-row .preview{height:196px}}
   }
+
+  /* ===== bahasa gerak motion-graphics (referensi OpenMotion) =====
+     Elemen masuk dengan pop: scale .92→1, naik dari bawah, rotasi
+     miring yang melurus, overshoot ringan, stagger 70–80ms, lalu
+     diam statis agar terbaca. Pop memakai properti scale/translate/
+     rotate yang terpisah dari transform, jadi tidak rebutan dengan
+     painter tumpukan kartu yang mengatur transform tiap frame scroll.
+     Semua pop murni CSS + IntersectionObserver: tanpa CDN pun jalan,
+     dan tanpa JS tidak ada elemen yang disembunyikan. */
+
+  /* navbar: bar penuh di atas, menyusut jadi pill melayang saat scroll.
+     padding-top header dicadangkan dari awal supaya tinggi header tidak
+     berubah saat pill muncul (tidak ada lompatan layout). */
+  header{padding-top:10px;transition:background .35s ease,border-color .35s ease}
+  header .nav{max-width:1240px;margin-inline:auto;border:2px solid transparent;border-radius:999px;
+    transition:max-width .45s cubic-bezier(.22,1,.36,1),padding .35s ease,background .35s ease,
+      border-color .35s ease,box-shadow .35s ease}
+  header.scrolled{background:transparent;border-bottom-color:transparent;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.scrolled .nav{max-width:1020px;padding:6px 12px 6px 20px;
+    background:color-mix(in srgb,var(--paper) 72%,transparent);
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+    border-color:var(--line);box-shadow:5px 6px 0 var(--shadow)}
+  /* indikator menu aktif yang meluncur di belakang tautan */
+  .nav nav{position:relative}
+  .nav-indicator{position:absolute;top:50%;left:0;width:0;height:36px;z-index:0;pointer-events:none;
+    background:var(--yellow);border:2px solid var(--line);border-radius:999px;opacity:0;
+    transform:translate(0,-50%);
+    transition:transform .45s cubic-bezier(.34,1.35,.64,1),width .45s cubic-bezier(.34,1.35,.64,1),opacity .3s ease}
+  .nav-indicator.on{opacity:1}
+  .nav nav a,.nav-menu-btn{position:relative;z-index:1;transition:color .25s ease}
+  .nav nav a.active,.nav-menu-btn.active{color:#16150f;background:transparent}
+  @media(max-width:720px){
+    header.scrolled .nav{padding:5px 8px 5px 14px;gap:2px}
+    header.scrolled .nav nav a,header.scrolled .nav-menu-btn{padding:6px 7px}
+    header.scrolled #themeBtn{padding:6px 8px}
+  }
+
+  /* kartu stack: pop saat masuk layar + terangkat saat hover (kartu
+     teratas saja, yang tertimpa tidak ikut bergerak) */
+  .index-row{--pop-rot:-1.4deg;--stamp-rot:-7deg;
+    transition:translate .38s cubic-bezier(.34,1.45,.64,1),box-shadow .38s ease,background .18s ease}
+  .index-row:nth-child(even){--pop-rot:1.4deg;--stamp-rot:6deg}
+  .index-row.is-top:hover,.index-row:focus-visible{translate:0 -7px;box-shadow:11px 16px 0 var(--shadow)}
+  @keyframes cardPop{
+    0%{opacity:0;scale:.92;translate:0 36px;rotate:var(--pop-rot)}
+    55%{opacity:1}
+    100%{opacity:1;scale:1;translate:0 0;rotate:0deg}
+  }
+  .index-row.pop-in{animation:cardPop .62s cubic-bezier(.22,1.36,.36,1) both;
+    animation-delay:var(--pop-delay,0ms)}
+  /* kartu/chip TIDAK disembunyikan sebelum pop: animasi pop sendiri
+     yang mulai dari opacity 0 saat pemicunya masuk layar, jadi
+     konten selalu tampil walau IO tidak pernah terpicu (mis. lompat
+     anchor, tangkapan full-page, atau JS gagal di tengah jalan) */
+  @media print{.index-row,.chip{animation:none!important}}
+
+  /* stempel status kecil miring di sudut preview */
+  .stamp{position:absolute;top:64px;right:26px;z-index:4;pointer-events:none;
+    font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.09em;
+    background:var(--yellow);color:#16150f;border:2px solid var(--line);border-radius:8px;
+    padding:5px 10px;transform:rotate(var(--stamp-rot));box-shadow:3px 3px 0 var(--shadow)}
+  .stamp.sim{background:var(--orange);color:#fff}
+  @keyframes stampIn{
+    0%{opacity:0;scale:1.7;rotate:calc(var(--stamp-rot) + 12deg)}
+    55%{opacity:1;scale:.94}
+    100%{opacity:1;scale:1;rotate:var(--stamp-rot)}
+  }
+  .index-row.pop-in .stamp{animation:stampIn .5s cubic-bezier(.34,1.5,.64,1) both;
+    animation-delay:calc(var(--pop-delay,0ms) + 190ms)}
+  @media(max-width:860px){.stamp{top:62px;right:16px;font-size:.62rem;padding:4px 8px}}
+
+  /* chip filter menyala berurutan saat etalase masuk layar */
+  @keyframes chipPop{
+    0%{opacity:0;translate:0 12px;scale:.9;rotate:-2deg}
+    55%{background:var(--yellow);color:#16150f}
+    100%{opacity:1;translate:0 0;scale:1;rotate:0deg}
+  }
+  .js .filters.in .chip{animation:chipPop .48s cubic-bezier(.34,1.45,.64,1) backwards}
+  .js .filters.in .chip:nth-child(2){animation-delay:.07s}
+  .js .filters.in .chip:nth-child(3){animation-delay:.14s}
+  .js .filters.in .chip:nth-child(4){animation-delay:.21s}
+  .js .filters.in .chip:nth-child(5){animation-delay:.28s}
+
+  /* satu kata aksen di headline ikut pop seperti stempel */
+  @keyframes hlPop{
+    0%{scale:.85;rotate:-4deg;translate:0 10px}
+    100%{scale:1;rotate:-1deg;translate:0 0}
+  }
+  .sec-head.in h2 .hl{animation:hlPop .55s cubic-bezier(.34,1.5,.64,1) both;animation-delay:.18s}
+
+  @media(prefers-reduced-motion:reduce){
+    /* pop dan rotasi mati total; pill + indikator tetap berfungsi
+       sebagai penanda posisi, hanya tanpa gerakan */
+    .index-row.pop-in,.index-row.pop-in .stamp,
+    .js .filters.in .chip,.sec-head.in h2 .hl{animation:none!important}
+    .index-row.is-top:hover,.index-row:focus-visible{translate:none}
+    .stamp{transform:none}
+    header,header .nav,.nav-indicator{transition:none}
+  }

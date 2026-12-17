@@ -1,4 +1,4 @@
-/* Animasi etalase katalog: GSAP + ScrollTrigger, Lenis smooth scroll, Motion, stack kartu. */
+/* Animasi etalase katalog: GSAP + ScrollTrigger, Lenis, Motion, stack kartu. */
 
 /* ===== Etalase motion: GSAP + ScrollTrigger + Lenis + Motion =====
    Prinsipnya sederhana: satu signature (preview miring mengikuti kursor),
@@ -70,11 +70,11 @@ if(hasGsap){
     .from(".hero h1 .ltr",{y:64,opacity:0,rotate:-4,duration:.7,stagger:.055,clearProps:"transform,opacity"},"-=.25")
     .from(".hero-sub",{y:26,opacity:0,duration:.6},"-=.4")
     .from(".hero p.lead",{y:22,opacity:0,duration:.6},"-=.42")
-    .from(".hero .cta-row .btn",{y:18,opacity:0,duration:.5,stagger:.08,clearProps:"transform,opacity"},"-=.4")
+    .from(".hero .cta-row .btn",{y:22,opacity:0,scale:.92,rotate:-1.5,duration:.55,stagger:.08,ease:"back.out(1.7)",clearProps:"transform,opacity"},"-=.4")
     .from(".collage .window",{y:36,opacity:0,rotate:4,duration:.75,clearProps:"opacity"},"-=.55")
     .from(".hero-phone",{y:48,opacity:0,rotate:7,duration:.85,clearProps:"transform,opacity"},"-=.62")
     .from(".collage .sticker",{scale:.6,opacity:0,duration:.5,stagger:.09,ease:"back.out(1.8)",clearProps:"opacity"},"-=.45")
-    .from(".catalog-strip",{y:30,opacity:0,duration:.65,clearProps:"opacity"},"-=.35");
+    .from(".catalog-strip",{y:34,opacity:0,scale:.96,rotate:-1.2,duration:.7,ease:"back.out(1.4)",clearProps:"opacity"},"-=.35");
 
   /* angka strip statistik menghitung naik */
   document.querySelectorAll(".catalog-stat b").forEach(function(el){
@@ -91,7 +91,8 @@ if(hasGsap){
     /* kepala section + deskripsi */
     gsap.utils.toArray("#view-catalog .sec-head").forEach(function(head){
       gsap.from(head.children,{
-        y:30,opacity:0,duration:.75,stagger:.09,ease:"power3.out",
+        y:30,opacity:0,scale:.94,rotate:-1,duration:.65,stagger:.08,ease:"back.out(1.6)",
+        clearProps:"transform,opacity",
         scrollTrigger:{trigger:head,start:"top 86%",once:true}
       });
     });
@@ -115,8 +116,8 @@ if(hasGsap){
 
     /* indeks 01-09: stagger tenang, preview ikut membesar sedikit */
     gsap.from(".catalog-index .index-tile",{
-      y:38,opacity:0,rotate:function(i){return i%2?1.1:-1.1},
-      duration:.7,stagger:.07,ease:"power3.out",clearProps:"transform,opacity",
+      y:40,opacity:0,scale:.92,rotate:function(i){return i%2?1.6:-1.6},
+      duration:.65,stagger:.08,ease:"back.out(1.55)",clearProps:"transform,opacity",
       scrollTrigger:{trigger:".catalog-index",start:"top 86%",once:true}
     });
 

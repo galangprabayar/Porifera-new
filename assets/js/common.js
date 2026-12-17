@@ -125,6 +125,74 @@ $$("[data-drag]").forEach(function(el){
   });
 })();
 
+/* navbar pill melayang + indikator menu aktif yang meluncur.
+   Murni vanilla: tetap jalan walau CDN GSAP/Motion gagal dimuat. */
+(function(){
+  var header=document.querySelector("header");
+  var nav=header?header.querySelector("nav"):null;
+  if(!header||!nav)return;
+  var indicator=document.createElement("span");
+  indicator.className="nav-indicator";
+  indicator.setAttribute("aria-hidden","true");
+  nav.insertBefore(indicator,nav.firstChild);
+  var links={
+    katalog:nav.querySelector('a[href="#project"]'),
+    project:$("#navMenuBtn"),
+    tentang:nav.querySelector('a[href="#tentang"]'),
+    kontak:nav.querySelector('a[href="#kontak"]')
+  };
+  var current=undefined;
+  function setActive(key){
+    current=key;
+    Object.keys(links).forEach(function(k){
+      if(links[k])links[k].classList.toggle("active",k===key);
+    });
+    var el=key?links[key]:null;
+    if(!el||!el.offsetWidth){indicator.classList.remove("on");return}
+    indicator.style.width=el.offsetWidth+"px";
+    indicator.style.transform="translate("+el.offsetLeft+"px,-50%)";
+    indicator.classList.add("on");
+  }
+  var wasScrolled=false;
+  function spy(){
+    var scrolled=window.scrollY>120;
+    header.classList.toggle("scrolled",scrolled);
+    if(scrolled!==wasScrolled){
+      wasScrolled=scrolled;
+      /* posisi tautan berubah selama pill menyusut; luruskan
+         indikator sekali lagi setelah transisinya selesai */
+      setTimeout(spy,500);
+    }
+    var key=null;
+    if(location.hash.indexOf("#/")===0&&location.hash!=="#/"){
+      key="project"; /* sedang di halaman project */
+    }else{
+      var mark=window.innerHeight*0.38;
+      var order=[["kontak","#kontak"],["tentang","#tentang"],["katalog","#project"]];
+      for(var i=0;i<order.length;i++){
+        var sec=$(order[i][1]);
+        if(sec&&sec.getBoundingClientRect().top<=mark){key=order[i][0];break}
+      }
+    }
+    if(key!==current)setActive(key);
+    else if(key)setActive(key); /* posisi bisa bergeser saat pill menyusut/font termuat */
+  }
+  var queued=false;
+  function queue(){
+    if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;spy()});
+  }
+  window.addEventListener("scroll",queue,{passive:true});
+  window.addEventListener("resize",queue,{passive:true});
+  window.addEventListener("hashchange",queue);
+  window.addEventListener("load",queue);
+  ["katalog","tentang","kontak"].forEach(function(k){
+    if(links[k])links[k].addEventListener("click",function(){setActive(k)});
+  });
+  spy();
+  setTimeout(spy,400); /* setelah font termuat, lebar tautan final */
+})();
+
 /* tumpukan kartu katalog: kartu yang tertimpa mengecil, berputar
    sedikit, dan meredup mengikuti seberapa jauh kartu berikutnya
    sudah naik. Transform+filter saja, digabung per frame scroll. */
@@ -146,10 +214,13 @@ function stackPaint(){
   stackQueued=false;
   var vis=stackVisible();
   if(!vis.length)return;
-  var active=0;
+  var active=0,topIdx=0;
   for(var i=0;i<vis.length;i++){
     var rect=vis[i].getBoundingClientRect();
     if(rect.top<=window.innerHeight*0.55)active=i;
+    /* kartu teratas = kartu terakhir yang sudah masuk layar;
+       hanya dia yang terangkat saat hover */
+    if(rect.top<window.innerHeight*0.95)topIdx=i;
     if(stackReduced)continue;
     var next=vis[i+1];
     if(!next){vis[i].style.transform="";vis[i].style.filter="";continue}
@@ -166,6 +237,7 @@ function stackPaint(){
       vis[i].style.filter="brightness("+(1-0.16*p).toFixed(3)+") saturate("+(1-0.25*p).toFixed(3)+")";
     }
   }
+  vis.forEach(function(card,i){card.classList.toggle("is-top",i===topIdx)});
   if(stackCountEl){
     var label="Kartu "+String(active+1).padStart(2,"0")+" / "+String(vis.length).padStart(2,"0");
     if(stackCountEl.textContent!==label)stackCountEl.textContent=label;
@@ -180,6 +252,45 @@ window.addEventListener("resize",stackQueue,{passive:true});
 window.__stackLayout=stackLayout;
 stackLayout();
 
+/* pop masuk kartu stack: sekali saat kartu pertama kali masuk layar,
+   stagger 80ms antar kartu yang masuk bersamaan, lalu diam statis.
+   Kelas pop-in dilepas setelah animasi selesai supaya hover-lift
+   (properti translate) bebas bekerja lagi. Tanpa IO / saat
+   reduced-motion kartu tampil biasa saja. */
+var popIO=null;
+function popCard(card,delay){
+  if(stackReduced)return;
+  card.classList.remove("pop-in");
+  void card.offsetWidth; /* restart animasi */
+  card.style.setProperty("--pop-delay",delay+"ms");
+  card.classList.add("pop-in");
+  setTimeout(function(){
+    card.classList.remove("pop-in");
+    card.style.removeProperty("--pop-delay");
+  },820+delay);
+}
+window.__popCards=function(cards){
+  cards.forEach(function(card,i){popCard(card,Math.min(i*80,320))});
+};
+window.__armPop=function(cards){
+  if(!popIO)return;
+  cards.forEach(function(card){
+    /* hanya kartu di bawah layar yang dipersenjatai ulang;
+       kartu yang sudah terlihat/tertumpuk tidak boleh berkedip */
+    if(card.getBoundingClientRect().top>=window.innerHeight)popIO.observe(card);
+  });
+};
+if("IntersectionObserver" in window&&!stackReduced){
+  popIO=new IntersectionObserver(function(entries){
+    var shown=entries.filter(function(en){return en.isIntersecting});
+    shown.forEach(function(en,i){
+      popCard(en.target,Math.min(i*80,320));
+      popIO.unobserve(en.target);
+    });
+  },{rootMargin:"0px 0px -10% 0px",threshold:.08});
+  stackCards.forEach(function(card){popIO.observe(card)});
+}
+
 /* project filter */
 $$("[data-filter]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -191,6 +302,17 @@ $$("[data-filter]").forEach(function(btn){
       row.classList.toggle("hide",!show);if(show)shown++;
     });
     stackLayout();
+    /* kartu hasil filter yang sedang terlihat pop berurutan;
+       sisanya dipersenjatai ulang untuk pop saat di-scroll nanti */
+    var vis=stackVisible();
+    var inView=vis.filter(function(card,i){
+      var r=card.getBoundingClientRect();
+      var next=vis[i+1];
+      var covered=next&&next.getBoundingClientRect().top<r.bottom-90;
+      return !covered&&r.top<window.innerHeight*0.92&&r.bottom>0;
+    });
+    if(window.__popCards)window.__popCards(inView);
+    if(window.__armPop)window.__armPop(vis.filter(function(c){return inView.indexOf(c)===-1}));
     toast(shown+" project ditampilkan");
   });
 });
