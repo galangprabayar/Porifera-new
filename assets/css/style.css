@@ -23,7 +23,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
-    overflow-x:hidden;
+    overflow-x:hidden; overflow-x:clip; /* clip (bukan hidden) supaya kartu sticky tetap jalan */
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     transition:background .35s ease,color .35s ease;
   }
@@ -50,26 +50,46 @@
   @media(pointer:fine){#cursor{display:block}}
   #cursor.big{width:58px;height:58px;background:rgba(255,199,0,.25)}
 
-  /* nav */
-  header{position:sticky;top:0;z-index:80;background:var(--bg);border-bottom:2px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:18px;padding:12px 0}
-  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  /* nav — ringkas: logo + Katalog + Project (dropdown) + Tentang + Kontak */
+  header{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:10px;padding:8px 0;position:relative}
+  .logo{font-weight:800;font-size:1.18rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
   .logo sup{color:var(--orange);font-size:.65em}
-  .nav nav{display:flex;gap:2px;margin-left:auto}
-  .nav nav a{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.74rem;padding:9px 8px;border:2px solid transparent;border-radius:999px}
-  .nav nav a:hover{border-color:var(--line);background:var(--paper)}
-  .clock{font-family:"IBM Plex Mono",monospace;font-size:.8rem;border:2px solid var(--line);background:var(--yellow);color:#16150f;padding:8px 12px;border-radius:999px;white-space:nowrap;box-shadow:3px 3px 0 var(--shadow)}
-  #themeBtn{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;box-shadow:3px 3px 0 var(--shadow);white-space:nowrap}
+  .nav nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .nav nav a,.nav-menu-btn{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;padding:7px 11px;border:2px solid transparent;border-radius:999px;background:none;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+  .nav nav a:hover,.nav-menu-btn:hover,.nav-menu-btn[aria-expanded="true"]{border-color:var(--line);background:var(--paper)}
+  .nav-menu-btn .chev{font-size:.62rem;transition:transform .2s}
+  .nav-menu-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .clock{font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:2px solid var(--line);background:var(--yellow);color:#16150f;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:2.5px 2.5px 0 var(--shadow)}
+  #themeBtn{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:700;box-shadow:2.5px 2.5px 0 var(--shadow);white-space:nowrap;min-height:36px}
   #themeBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
-  .nav nav a{white-space:nowrap}
-  @media(max-width:1180px){.clock{display:none}}
-  @media(max-width:980px){.nav nav a:nth-child(4),.nav nav a:nth-child(6),.nav nav a:nth-child(8){display:none}}
-  @media(max-width:620px){
+  /* dropdown daftar project: menu panjangnya dilipat ke sini */
+  .nav-menu{position:absolute;top:calc(100% + 10px);right:0;width:min(540px,calc(100vw - 28px));
+    background:var(--paper);border:2.5px solid var(--line);border-radius:20px;box-shadow:8px 8px 0 var(--shadow);
+    padding:14px;display:none;z-index:85}
+  .nav-menu.open{display:block;animation:navMenuIn .22s cubic-bezier(.22,1,.36,1)}
+  @keyframes navMenuIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+  .nav-menu-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 6px 10px;
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .nav-menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .nav-menu-grid a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:2px solid var(--line);
+    border-radius:14px;padding:11px 13px;background:var(--bg);transition:transform .14s,background .14s;min-height:44px}
+  .nav-menu-grid a:hover{transform:translateY(-2px) rotate(-.6deg);background:var(--yellow);color:#16150f}
+  .nav-menu-grid a b{font-size:.92rem;letter-spacing:-.01em;line-height:1.15}
+  .nav-menu-grid a small{font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700;opacity:.72}
+  .nav-menu-grid a .menu-no{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:700;color:var(--orange)}
+  @media(max-width:1080px){.clock{display:none}}
+  @media(max-width:720px){
     .nav{gap:4px}
-    .nav nav a:nth-child(3),.nav nav a:nth-child(5),.nav nav a:nth-child(7),.nav nav a:nth-child(9),.nav nav a:nth-child(10){display:none}
-    .nav nav a{padding:7px 6px;font-size:.72rem}
-    .logo{font-size:1rem}
-    #themeBtn{padding:7px 9px;font-size:.72rem}
+    .nav nav a[data-nav="tentang"]{display:none}
+    .nav nav a,.nav-menu-btn{padding:6px 8px;font-size:.74rem}
+    .logo{font-size:1.02rem}
+    #themeBtn{padding:6px 9px;font-size:.72rem}
+    .nav-menu-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:560px){
+    /* kata di tombol tema disembunyikan supaya Kontak tetap muat */
+    #themeBtn .theme-word{display:none}
   }
 
   /* hero */
@@ -699,11 +719,8 @@
     .index-row .preview{height:164px}
   }
 
-  /* ===== hero: ponsel pull-down (tangan dari notch menarik layar) =====
-     Siklus 5,2 dtk: diam -> tangan turun dari dynamic island -> cubit ->
-     tarik permukaan sampai berkerut kayak kain -> tahan -> lepas,
-     konten memantul balik (overshoot) -> diam lagi.
-     Murni CSS transform/opacity: tetap jalan tanpa CDN, dijeda
+  /* ===== hero: mockup ponsel katalog =====
+     Elemen visual saja: melayang pelan (transform), dijeda
      IntersectionObserver (.anim-off) saat di luar layar, dan mati
      total saat prefers-reduced-motion (aturan global di atas). */
   .collage{min-height:548px}
@@ -723,17 +740,13 @@
     .sticker.s3{left:82px;font-size:.72rem}
   }
 
-  .pull-phone{position:absolute;top:2px;right:4px;width:222px;height:462px;z-index:6;
-    cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:rgba(255,74,28,.25)}
-  .pull-phone:active{cursor:grabbing}
-  .pull-phone:focus-visible{outline:3px solid var(--blue);outline-offset:5px;border-radius:42px}
-  @media(max-width:640px){.pull-phone{width:194px;height:446px;right:14px}.phone-surface{padding:40px 13px 38px}.phone-title{font-size:1.1rem}.phone-featured .mini-scene{height:26px}.phone-hello{font-size:.54rem}}
-  .pull-phone-float{width:100%;height:100%;transform-origin:50% 92%;
-    animation:phoneFloat 5.2s ease-in-out infinite}
+  .hero-phone{position:absolute;top:2px;right:4px;width:222px;height:462px;z-index:6;pointer-events:none}
+  @media(max-width:640px){.hero-phone{width:194px;height:446px;right:14px}.phone-surface{padding:40px 13px 38px}.phone-title{font-size:1.1rem}.phone-featured .mini-scene{height:26px}.phone-hello{font-size:.54rem}}
+  .hero-phone-float{width:100%;height:100%;transform-origin:50% 92%;
+    animation:phoneFloat 7s ease-in-out infinite alternate}
   @keyframes phoneFloat{
-    0%,30%,88%,100%{transform:rotate(2.4deg) translateY(0)}
-    54%,62%{transform:rotate(3.7deg) translateY(5px)}
-    71%{transform:rotate(1.5deg) translateY(-3px)}
+    from{transform:rotate(2.4deg) translateY(0)}
+    to{transform:rotate(1.6deg) translateY(-9px)}
   }
   .phone-body{position:absolute;inset:0;background:#16150f;border:3px solid var(--line);
     border-radius:40px;box-shadow:11px 12px 0 var(--shadow);padding:9px}
@@ -744,19 +757,7 @@
   .phone-screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;
     background:linear-gradient(165deg,#ffd9e8 0%,#ffe9c9 44%,#c9eaff 100%);color:#16150f}
 
-  /* permukaan katalog yang ditarik: melar dari titik cubit di bawah notch */
-  .phone-surface{position:absolute;inset:0;padding:42px 15px 40px;
-    transform-origin:50% 88px;will-change:transform;
-    animation:clothPull 5.2s ease-in-out infinite}
-  @keyframes clothPull{
-    0%,30%{transform:translateY(0) scaleY(1) skewX(0deg)}
-    36%{transform:translateY(3px) scaleY(1.012) skewX(-.2deg)}
-    54%{transform:translateY(27px) scaleY(1.078) skewX(-.9deg)}
-    62%{transform:translateY(24px) scaleY(1.07) skewX(-.7deg)}
-    70%{transform:translateY(-8px) scaleY(.981) skewX(.55deg)}
-    78%{transform:translateY(4px) scaleY(1.009) skewX(-.25deg)}
-    86%,100%{transform:translateY(0) scaleY(1) skewX(0deg)}
-  }
+  .phone-surface{position:absolute;inset:0;padding:42px 15px 40px}
   .phone-status{position:absolute;top:14px;left:20px;right:20px;display:flex;
     justify-content:space-between;font-family:"IBM Plex Mono",monospace;
     font-size:.66rem;font-weight:700;letter-spacing:.04em}
@@ -766,17 +767,7 @@
   .phone-title em{font-style:normal;background:var(--yellow);border:2px solid #16150f;padding:0 .14em}
   .phone-search{background:rgba(255,253,244,.82);border:2px solid #16150f;border-radius:999px;
     padding:6px 13px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:700;color:#55534a}
-  .phone-card{animation:cardLag 5.2s ease-in-out infinite}
-  .phone-card.lag1{animation-delay:-.05s}.phone-card.lag2{animation-delay:-.1s}
-  .phone-card.lag3{animation-delay:-.15s}.phone-card.lag4{animation-delay:-.2s}
-  @keyframes cardLag{
-    0%,34%{transform:translateY(0) rotate(var(--r,0deg))}
-    54%{transform:translateY(7px) rotate(var(--r,0deg))}
-    62%{transform:translateY(6px) rotate(var(--r,0deg))}
-    70%{transform:translateY(-4px) rotate(var(--r,0deg))}
-    80%,100%{transform:translateY(0) rotate(var(--r,0deg))}
-  }
-  .phone-featured{--r:-1deg;margin-top:10px;background:var(--lime);border:2.5px solid #16150f;
+  .phone-featured{transform:rotate(-1deg);--r:-1deg;margin-top:10px;background:var(--lime);border:2.5px solid #16150f;
     border-radius:16px;box-shadow:4px 4px 0 rgba(22,21,15,.85);padding:8px 12px}
   .phone-featured b{display:block;font-size:.92rem;letter-spacing:-.01em}
   .phone-featured small{font-family:"IBM Plex Mono",monospace;font-size:.58rem;font-weight:700;white-space:nowrap}
@@ -804,85 +795,121 @@
   .phone-thumb.piano::after{content:"";position:absolute;inset:0;height:56%;
     background:repeating-linear-gradient(90deg,transparent 0 4px,#101014 4px 8px,transparent 8px 13px)}
 
-  /* lipatan kain radial dari titik cubit + bayangan bibir permukaan */
-  .phone-wrinkle{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;
-    background:
-      radial-gradient(ellipse 92px 48px at 50% 92px,rgba(22,21,15,.30),transparent 70%),
-      repeating-conic-gradient(from 168deg at 50% 92px,
-        rgba(22,21,15,.20) 0deg 1.6deg,transparent 1.6deg 13deg,
-        rgba(255,255,255,.38) 13deg 14.5deg,transparent 14.5deg 26deg);
-    -webkit-mask-image:radial-gradient(ellipse 80% 48% at 50% 92px,#000 28%,transparent 78%);
-    mask-image:radial-gradient(ellipse 80% 48% at 50% 92px,#000 28%,transparent 78%);
-    animation:wrinkleFade 5.2s ease-in-out infinite}
-  @keyframes wrinkleFade{
-    0%,32%{opacity:0}
-    54%,62%{opacity:.92}
-    70%{opacity:.16}
-    80%,100%{opacity:0}
-  }
-  .phone-lip{position:absolute;top:78px;left:50%;width:138px;height:30px;margin-left:-69px;z-index:19;
-    pointer-events:none;border-radius:50%;opacity:0;
-    background:radial-gradient(ellipse at 50% 50%,rgba(22,21,15,.34),transparent 68%);
-    animation:lipStretch 5.2s ease-in-out infinite}
-  @keyframes lipStretch{
-    0%,32%{opacity:0;transform:scaleX(.55) translateY(-4px)}
-    54%,62%{opacity:1;transform:scaleX(1.12) translateY(40px)}
-    70%{opacity:.25;transform:scaleX(.8) translateY(-6px)}
-    80%,100%{opacity:0;transform:scaleX(.55) translateY(-4px)}
-  }
-
-  /* tangan SVG yang keluar dari balik dynamic island */
-  .pull-hand{position:absolute;top:0;left:50%;width:118px;margin-left:-59px;z-index:30;
-    pointer-events:none;transform-origin:50% 0;will-change:transform;
-    transform:translateY(-140px) rotate(-5deg);
-    filter:drop-shadow(0 10px 10px rgba(22,21,15,.28));
-    animation:handPull 5.2s ease-in-out infinite}
-  .pull-hand svg{display:block;width:100%;height:auto}
-  @keyframes handPull{
-    0%,13%{transform:translateY(-140px) rotate(-5deg) scale(1)}
-    27%{transform:translateY(-37px) rotate(-1deg) scale(1)}
-    34%{transform:translateY(-32px) rotate(0deg) scale(.965)}
-    54%{transform:translateY(16px) rotate(2.2deg) scale(1)}
-    62%{transform:translateY(13px) rotate(2deg) scale(1)}
-    70%{transform:translateY(-86px) rotate(-4deg) scale(1)}
-    78%,100%{transform:translateY(-140px) rotate(-5deg) scale(1)}
-  }
   .phone-island{position:absolute;top:11px;left:50%;margin-left:-43px;width:86px;height:25px;
     background:#0b0b0d;border-radius:999px;z-index:40}
   .phone-island::after{content:"";position:absolute;top:50%;right:13px;width:9px;height:9px;
     margin-top:-4.5px;border-radius:50%;background:#2b3a9e;box-shadow:inset 0 0 0 2px #10142e}
-  .touch-dot{position:absolute;top:85px;left:50%;width:15px;height:15px;margin-left:-7.5px;z-index:35;
-    border-radius:50%;background:rgba(90,90,90,.55);border:2px solid rgba(255,255,255,.9);
-    pointer-events:none;opacity:0;animation:dotPull 5.2s ease-in-out infinite}
-  @keyframes dotPull{
-    0%,25%{opacity:0;transform:translateY(-8px) scale(.6)}
-    32%{opacity:.9;transform:translateY(0) scale(1)}
-    54%{opacity:.9;transform:translateY(49px) scale(1)}
-    62%{opacity:.9;transform:translateY(46px) scale(1)}
-    68%,100%{opacity:0;transform:translateY(8px) scale(.6)}
-  }
-  .phone-hint{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);z-index:45;
-    background:#16150f;color:#f2eee1;border:2px solid rgba(255,255,255,.8);border-radius:999px;
-    font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;padding:5px 12px;
-    white-space:nowrap;pointer-events:none;animation:hintFade 5.2s ease-in-out infinite}
-  .phone-hint b{color:var(--yellow)}
-  @keyframes hintFade{
-    0%,24%{opacity:1}
-    34%,72%{opacity:.25}
-    84%,100%{opacity:1}
-  }
 
-  /* saat diseret manual: animasi otomatis berhenti, JS yang menggerakkan */
-  .pull-phone.is-dragging .phone-surface,
-  .pull-phone.is-dragging .pull-hand,
-  .pull-phone.is-dragging .phone-wrinkle,
-  .pull-phone.is-dragging .phone-lip,
-  .pull-phone.is-dragging .touch-dot,
-  .pull-phone.is-dragging .phone-card{animation:none}
-  .pull-phone.springing .phone-surface,
-  .pull-phone.springing .pull-hand{
-    transition:transform .58s cubic-bezier(.34,1.8,.64,1)}
-  .pull-phone.springing .phone-wrinkle,
-  .pull-phone.springing .phone-lip,
-  .pull-phone.springing .touch-dot{
-    transition:opacity .42s ease,transform .58s cubic-bezier(.34,1.8,.64,1)}
+  /* ===== katalog: tumpukan kartu ala recent apps (scroll stack) =====
+     Tiap kartu position:sticky; kartu berikutnya naik menimpa kartu
+     sebelumnya, yang tertimpa mengecil + meredup (diatur JS per frame
+     scroll, transform+filter saja). Tanpa JS tumpukannya tetap jalan,
+     hanya efek mengecilnya yang absen. --stack-i diisi JS mengikuti
+     urutan kartu yang sedang tampil (filter), jadi jarak intipnya
+     selalu rapat. */
+  .filters{margin-bottom:14px}
+  .stack-hint{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 26px;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;color:var(--muted)}
+  #stackCount{border:2px solid var(--line);background:var(--yellow);color:#16150f;
+    border-radius:999px;padding:5px 13px;box-shadow:3px 3px 0 var(--shadow);white-space:nowrap}
+  .index-list{border-top:none;display:flex;flex-direction:column;gap:28px;
+    padding-bottom:16vh;position:relative}
+  .index-row{
+    --stack-i:0; --accent:var(--yellow);
+    position:sticky; top:calc(76px + var(--stack-i)*7px); z-index:calc(1 + var(--stack-i));
+    height:min(540px,calc(100vh - 106px)); height:min(540px,calc(100svh - 106px));
+    min-height:min(430px,calc(100svh - 106px));
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    grid-template-areas:"main preview" "cta preview";
+    grid-template-rows:1fr auto;
+    gap:22px 36px; align-items:stretch;
+    padding:78px 38px 36px;
+    background:color-mix(in srgb,var(--accent) 11%,var(--paper));
+    border:2.5px solid var(--line); border-radius:28px;
+    box-shadow:9px 11px 0 var(--shadow);
+    overflow:hidden; transform-origin:50% 0; transition:none;
+  }
+  .index-row:hover{background:color-mix(in srgb,var(--accent) 16%,var(--paper));padding-left:38px}
+  .index-row:active{background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+  .index-row:focus-visible{outline:3px solid var(--blue);outline-offset:-7px}
+  /* bilah atas ala jendela aplikasi */
+  .index-row::before{content:"";position:absolute;top:0;left:0;right:0;height:50px;
+    background:color-mix(in srgb,var(--accent) 34%,var(--paper));
+    border-bottom:2.5px solid var(--line)}
+  .index-row::after{content:"";position:absolute;top:19px;left:82px;width:56px;height:12px;
+    background:
+      radial-gradient(circle at 6px 6px,var(--orange) 5px,transparent 6px),
+      radial-gradient(circle at 26px 6px,var(--yellow) 5px,transparent 6px),
+      radial-gradient(circle at 46px 6px,var(--lime) 5px,transparent 6px)}
+  .index-row:nth-child(1){--accent:var(--lime)}
+  .index-row:nth-child(2){--accent:var(--yellow)}
+  .index-row:nth-child(3){--accent:var(--pink)}
+  .index-row:nth-child(4){--accent:var(--blue)}
+  .index-row:nth-child(5){--accent:var(--orange)}
+  .index-row:nth-child(6){--accent:var(--lime)}
+  .index-row:nth-child(7){--accent:var(--blue)}
+  .index-row:nth-child(8){--accent:var(--yellow)}
+  .index-row:nth-child(9){--accent:var(--orange)}
+  .index-row .no{position:absolute;top:14px;left:24px;z-index:2;font-size:.98rem;color:var(--ink)}
+  .index-row .tag{position:absolute;top:10px;right:20px;z-index:2}
+  .index-row>:nth-child(2){align-self:center}
+  .index-row h3{font-size:clamp(2.1rem,4.4vw,3.25rem)}
+  .index-row p{font-size:1.05rem;max-width:40ch;margin-top:12px}
+  .row-cta{flex-direction:row;align-items:center;justify-content:flex-start}
+  .index-row .play-btn{padding:14px 26px;font-size:1.02rem}
+  .index-row .preview{height:auto;min-height:0;align-self:stretch;border-radius:20px;
+    transform:none;box-shadow:6px 7px 0 var(--shadow)}
+  .index-row:nth-child(even) .preview{transform:none}
+  .index-row:hover .preview,.index-row:focus-visible .preview{
+    transform:translateY(-4px) scale(1.015);box-shadow:8px 10px 0 var(--shadow)}
+  /* preview spoiler diperbesar mengikuti kartu yang lebih lega */
+  .pv-peek{font-size:.72rem;padding:6px 13px;left:13px;bottom:12px}
+  .pv-person{transform:scale(1.65);transform-origin:bottom left}
+  .pv-bottle{transform:scale(1.55);transform-origin:bottom right}
+  .pv-cube{width:54px;height:54px}
+  .pv-coin{width:26px;height:26px}
+  .pv-block{width:48px;height:38px}
+  .pv-quiz-card{padding:16px 20px}
+  .pv-quiz-card b{font-size:1.22rem;margin-bottom:10px}
+  .pv-opt{font-size:.82rem;padding:6px 14px;margin-top:7px}
+  .pv-qmark{font-size:7rem}
+  .pv-dot{width:34px;height:34px;font-size:.8rem}
+  .pv-finger{width:42px;height:42px}
+  .pv-type-card{padding:18px 22px}
+  .pv-type-card b{font-size:1.3rem}
+  .pv-wpm{font-size:.8rem;padding:8px 16px}
+  .pv-note{font-size:1.9rem}
+  .pv-detbox small{font-size:.72rem}
+  @media(max-width:860px){
+    .index-list{gap:22px;padding-bottom:12vh}
+    .index-row{
+      top:calc(68px + var(--stack-i)*6px);
+      height:min(566px,calc(100vh - 92px)); height:min(566px,calc(100svh - 92px));
+      min-height:0;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"preview" "main" "cta";
+      grid-template-rows:auto 1fr auto;
+      gap:16px; padding:70px 20px 24px; border-radius:24px;
+      box-shadow:6px 8px 0 var(--shadow);
+    }
+    .index-row:hover{padding-left:20px}
+    .index-row>:nth-child(2){align-self:start}
+    .index-row h3{font-size:1.78rem}
+    .index-row p{font-size:.98rem;margin-top:8px}
+    .index-row .preview{height:196px;flex:none}
+    .index-row .play-btn{padding:12px 22px;font-size:.96rem}
+    .pv-person{transform:scale(1.25)}
+    .pv-bottle{transform:scale(1.2)}
+    .pv-cube{width:42px;height:42px}
+    .pv-quiz-card b{font-size:1rem}
+    .pv-opt{font-size:.72rem}
+    .pv-qmark{font-size:5rem}
+    .pv-type-card b{font-size:1.05rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    /* tanpa tumpukan sticky: kartu jadi daftar biasa yang tenang */
+    .index-list{padding-bottom:0}
+    .index-row{position:relative;top:auto;height:auto;min-height:0}
+    .index-row .preview{height:240px}
+    @media(max-width:860px){.index-row .preview{height:196px}}
+  }

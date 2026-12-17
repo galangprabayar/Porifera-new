@@ -1,4 +1,4 @@
-/* Animasi etalase katalog: GSAP + ScrollTrigger, Lenis smooth scroll, Motion. */
+/* Animasi etalase katalog: GSAP + ScrollTrigger, Lenis smooth scroll, Motion, stack kartu. */
 
 /* ===== Etalase motion: GSAP + ScrollTrigger + Lenis + Motion =====
    Prinsipnya sederhana: satu signature (preview miring mengikuti kursor),
@@ -72,7 +72,7 @@ if(hasGsap){
     .from(".hero p.lead",{y:22,opacity:0,duration:.6},"-=.42")
     .from(".hero .cta-row .btn",{y:18,opacity:0,duration:.5,stagger:.08,clearProps:"transform,opacity"},"-=.4")
     .from(".collage .window",{y:36,opacity:0,rotate:4,duration:.75,clearProps:"opacity"},"-=.55")
-    .from(".pull-phone",{y:48,opacity:0,rotate:7,duration:.85,clearProps:"transform,opacity"},"-=.62")
+    .from(".hero-phone",{y:48,opacity:0,rotate:7,duration:.85,clearProps:"transform,opacity"},"-=.62")
     .from(".collage .sticker",{scale:.6,opacity:0,duration:.5,stagger:.09,ease:"back.out(1.8)",clearProps:"opacity"},"-=.45")
     .from(".catalog-strip",{y:30,opacity:0,duration:.65,clearProps:"opacity"},"-=.35");
 
@@ -102,21 +102,8 @@ if(hasGsap){
       });
     });
 
-    /* baris katalog: nomor, judul, preview (clip reveal), tombol */
-    gsap.utils.toArray("#indexList .index-row").forEach(function(row){
-      var tl=gsap.timeline({
-        scrollTrigger:{trigger:row,start:"top 88%",once:true},
-        defaults:{ease:"power3.out"}
-      });
-      /* transform+opacity saja (compositor); clip-path memaksa repaint
-         tiap frame dan bikin scroll tersendat saat baris masuk layar */
-      tl.from(row.querySelector(".no"),{x:-16,opacity:0,duration:.45})
-        .from(row.children[1],{y:24,opacity:0,duration:.55},"-=.3")
-        .from(row.querySelector(".preview"),{
-          y:26,opacity:0,scale:.97,duration:.6,clearProps:"transform,opacity"
-        },"-=.4")
-        .from(row.querySelector(".row-cta"),{x:18,opacity:0,duration:.5,clearProps:"transform,opacity"},"-=.5");
-    });
+    /* kartu katalog: gerakannya tumpukan sticky + painter scroll,
+       GSAP tidak ikut campur supaya transform-nya tidak rebutan */
 
     /* tentang: statement, skill, toolbox */
     gsap.utils.toArray("#tentang .big-statement, #tentang .skills, #tentang .toolbox").forEach(function(el){
@@ -154,20 +141,12 @@ if(hasMotion){
   var animate=window.Motion.animate;
   var spring=[0.22,1,0.36,1];
 
-  /* filter: baris yang tampil masuk berurutan */
+  /* filter: tumpukan dirapikan ulang oleh painter; di sini cukup
+     segarkan posisi ScrollTrigger setelah tinggi daftar berubah */
   document.querySelectorAll("[data-filter]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      setTimeout(function(){
-        var rows=Array.prototype.filter.call(
-          document.querySelectorAll("#indexList .index-row"),
-          function(r){return !r.classList.contains("hide")}
-        );
-        rows.forEach(function(row,i){
-          animate(row,{opacity:[0,1],transform:["translateY(16px)","translateY(0px)"]},
-            {duration:.45,delay:i*.05,easing:spring});
-        });
-        if(hasST)window.ScrollTrigger.refresh();
-      },0);
+      if(window.__stackLayout)window.__stackLayout();
+      if(hasST)setTimeout(function(){window.ScrollTrigger.refresh()},60);
     });
   });
 
@@ -189,7 +168,7 @@ if(hasMotion){
           var px=(tiltX-r.left)/r.width-.5;
           var py=(tiltY-r.top)/r.height-.5;
           animate(preview,{
-            transform:"rotateY("+(px*7).toFixed(2)+"deg) rotateX("+(-py*6).toFixed(2)+
+            transform:"rotateY("+(px*5).toFixed(2)+"deg) rotateX("+(-py*4.5).toFixed(2)+
                       "deg) translateY(-3px) scale(1.02)"
           },{duration:.4,easing:spring});
           if(play){

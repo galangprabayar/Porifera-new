@@ -1,4 +1,4 @@
-/* Interaksi umum semua halaman: toast, tema, jam WIB, kursor, reveal, stiker, filter katalog. */
+/* Interaksi umum semua halaman: toast, tema, jam WIB, navbar, filter katalog. */
 
 (function(){
 "use strict";
@@ -11,7 +11,7 @@ window.__toast=toast;
 
 /* theme */
 var themeBtn=$("#themeBtn");
-function syncThemeBtn(){themeBtn.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀ Terang":"☾ Gelap"}
+function syncThemeBtn(){themeBtn.innerHTML=document.documentElement.getAttribute("data-theme")==="dark"?"☀ <span class=\"theme-word\">Terang</span>":"☾ <span class=\"theme-word\">Gelap</span>"}
 syncThemeBtn();
 themeBtn.addEventListener("click",function(){
   var dark=document.documentElement.getAttribute("data-theme")==="dark";
@@ -41,18 +41,42 @@ if(rotEl)setInterval(function(){
   rotEl.classList.remove("flip");void rotEl.offsetWidth;rotEl.classList.add("flip");
 },2400);
 
-/* cursor ring + scroll progress */
-var cursor=$("#cursor");
-document.addEventListener("pointermove",function(e){cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px"});
+/* cursor ring + scroll progress: transform saja, digabung per frame
+   supaya tidak memicu layout/repaint di tengah scroll */
+var cursor=$("#cursor"),cursorX=-100,cursorY=-100,cursorQueued=false;
+document.addEventListener("pointermove",function(e){
+  cursorX=e.clientX;cursorY=e.clientY;
+  if(cursorQueued)return;cursorQueued=true;
+  requestAnimationFrame(function(){
+    cursorQueued=false;
+    cursor.style.transform="translate("+cursorX+"px,"+cursorY+"px) translate(-50%,-50%)";
+  });
+},{passive:true});
 $$("a,button,.sticker,input[type=range]").forEach(function(el){
   el.addEventListener("pointerenter",function(){cursor.classList.add("big")});
   el.addEventListener("pointerleave",function(){cursor.classList.remove("big")});
 });
-window.addEventListener("scroll",function(){
+var progressEl=$("#progress"),progressQueued=false;
+function paintProgress(){
+  progressQueued=false;
   var h=document.documentElement;
   var p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
-  $("#progress").style.width=(p*100)+"%";
+  progressEl.style.transform="scaleX("+Math.min(1,Math.max(0,p))+")";
+}
+window.addEventListener("scroll",function(){
+  if(progressQueued)return;progressQueued=true;
+  requestAnimationFrame(paintProgress);
 },{passive:true});
+paintProgress();
+
+/* jeda animasi dekoratif (preview, marquee, collage) saat di luar layar,
+   biar GPU/CPU fokus ke scroll — terutama di HP */
+if("IntersectionObserver" in window){
+  var animIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){en.target.classList.toggle("anim-off",!en.isIntersecting)});
+  },{rootMargin:"120px 0px"});
+  $$(".preview,.tile-preview,.marquee,.collage").forEach(function(el){animIO.observe(el)});
+}
 
 /* reveal on scroll */
 var io=new IntersectionObserver(function(entries){
@@ -71,12 +95,90 @@ $$("[data-drag]").forEach(function(el){
   });
   el.addEventListener("pointermove",function(e){
     if(!dragging)return;
-    var base=el.classList.contains("s1")?"rotate(-7deg)":el.classList.contains("s2")?"rotate(5deg)":"rotate(-3deg)";
+    var base=el.classList.contains("s1")?"rotate(-7deg)":el.classList.contains("s2")?"rotate(-4deg)":"rotate(-3deg)";
     el.style.transform="translate("+(ox+e.clientX-sx)+"px,"+(oy+e.clientY-sy)+"px) "+base;
   });
   el.addEventListener("pointerup",function(){dragging=false});
   el.addEventListener("pointercancel",function(){dragging=false});
 });
+
+/* navbar ringkas: dropdown daftar project */
+(function(){
+  var btn=$("#navMenuBtn"),menu=$("#navMenu");
+  if(!btn||!menu)return;
+  function setOpen(open){
+    menu.classList.toggle("open",open);
+    btn.setAttribute("aria-expanded",open?"true":"false");
+  }
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    setOpen(!menu.classList.contains("open"));
+  });
+  menu.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("a"))setOpen(false);
+  });
+  document.addEventListener("click",function(e){
+    if(menu.classList.contains("open")&&!menu.contains(e.target)&&e.target!==btn)setOpen(false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&menu.classList.contains("open")){setOpen(false);btn.focus()}
+  });
+})();
+
+/* tumpukan kartu katalog: kartu yang tertimpa mengecil, berputar
+   sedikit, dan meredup mengikuti seberapa jauh kartu berikutnya
+   sudah naik. Transform+filter saja, digabung per frame scroll. */
+var stackCards=$$("#indexList .index-row");
+var stackCountEl=$("#stackCount");
+var stackReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stackVisible(){
+  return stackCards.filter(function(c){return !c.classList.contains("hide")});
+}
+function stackLayout(){
+  /* urutan tampil menentukan jarak intip + urutan tumpukan */
+  stackVisible().forEach(function(card,i){
+    card.style.setProperty("--stack-i",i);
+  });
+  stackPaint();
+}
+var stackQueued=false;
+function stackPaint(){
+  stackQueued=false;
+  var vis=stackVisible();
+  if(!vis.length)return;
+  var active=0;
+  for(var i=0;i<vis.length;i++){
+    var rect=vis[i].getBoundingClientRect();
+    if(rect.top<=window.innerHeight*0.55)active=i;
+    if(stackReduced)continue;
+    var next=vis[i+1];
+    if(!next){vis[i].style.transform="";vis[i].style.filter="";continue}
+    var nextTop=next.getBoundingClientRect().top;
+    /* 0 saat kartu berikutnya baru menyentuh bawah kartu ini,
+       1 saat sudah menimpanya penuh */
+    var p=1-(nextTop-rect.top)/Math.max(1,rect.height);
+    p=Math.min(1,Math.max(0,p));
+    if(p<=0.001){vis[i].style.transform="";vis[i].style.filter=""}
+    else{
+      var dir=i%2?1:-1;
+      vis[i].style.transform="translateY("+(-8*p).toFixed(1)+"px) scale("+(1-0.055*p).toFixed(4)+
+        ") rotate("+(dir*1.15*p).toFixed(3)+"deg)";
+      vis[i].style.filter="brightness("+(1-0.16*p).toFixed(3)+") saturate("+(1-0.25*p).toFixed(3)+")";
+    }
+  }
+  if(stackCountEl){
+    var label="Kartu "+String(active+1).padStart(2,"0")+" / "+String(vis.length).padStart(2,"0");
+    if(stackCountEl.textContent!==label)stackCountEl.textContent=label;
+  }
+}
+function stackQueue(){
+  if(stackQueued)return;stackQueued=true;
+  requestAnimationFrame(stackPaint);
+}
+window.addEventListener("scroll",stackQueue,{passive:true});
+window.addEventListener("resize",stackQueue,{passive:true});
+window.__stackLayout=stackLayout;
+stackLayout();
 
 /* project filter */
 $$("[data-filter]").forEach(function(btn){
@@ -88,6 +190,7 @@ $$("[data-filter]").forEach(function(btn){
       var show=f==="all"||row.getAttribute("data-cat")===f;
       row.classList.toggle("hide",!show);if(show)shown++;
     });
+    stackLayout();
     toast(shown+" project ditampilkan");
   });
 });
@@ -127,18 +230,29 @@ if(statement)(function(){
     }
   });
 })();
+var statementWords=$$("#statement .w"),statementOn=-1,statementQueued=false;
 function paintStatement(){
-  if(!statement)return;
-  var words=$$("#statement .w");if(!words.length)return;
+  statementQueued=false;
+  if(!statementWords.length)return;
   var rect=statement.getBoundingClientRect();
   var vh=window.innerHeight;
+  if(rect.top>vh&&statementOn===0)return;
+  if(rect.bottom<0&&statementOn===statementWords.length)return;
   var p=(vh-rect.top)/(vh*.75);
   p=Math.max(0,Math.min(1,p));
-  var onCount=Math.floor(p*words.length);
-  words.forEach(function(w,i){w.classList.toggle("on",i<onCount)});
+  var onCount=Math.floor(p*statementWords.length);
+  if(onCount===statementOn)return;
+  statementOn=onCount;
+  statementWords.forEach(function(w,i){w.classList.toggle("on",i<onCount)});
 }
-window.addEventListener("scroll",paintStatement,{passive:true});
+window.addEventListener("scroll",function(){
+  if(statementQueued)return;statementQueued=true;
+  requestAnimationFrame(paintStatement);
+},{passive:true});
 paintStatement();
 
-var topBtn=$("#topBtn");if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var topBtn=$("#topBtn");if(topBtn)topBtn.addEventListener("click",function(){
+  if(window.__lenis)window.__lenis.scrollTo(0,{duration:.8});
+  else window.scrollTo({top:0,behavior:"smooth"});
+});
 })();
