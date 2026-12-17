@@ -194,6 +194,8 @@
   .tag.web{background:var(--pink);color:#16150f}.tag.lab{background:var(--blue);color:#fff}
   [data-theme="dark"] .tag.lab{color:#10101c}
   .index-row.hide{display:none}
+  .index-row,.index-tile,.catalog-stat{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,74,28,.25)}
+  .index-row:active{background:var(--paper)}
   @media(max-width:980px){
     .index-row{grid-template-columns:46px minmax(0,1fr) 196px;grid-template-areas:"no main preview" ". cta preview";row-gap:14px}
     .row-cta{flex-direction:row;align-items:center}
@@ -211,8 +213,6 @@
   .index-row:hover .preview,.index-row:focus-visible .preview{transform:rotate(0deg) translateY(-4px) scale(1.03);box-shadow:8px 9px 0 var(--shadow)}
   .pv-scene{position:absolute;inset:0;display:block;overflow:hidden;transition:transform .35s ease}
   .index-row:hover .pv-scene{transform:scale(1.05)}
-  .pv-spoiler{position:absolute;top:9px;right:-30px;z-index:8;background:var(--yellow);color:#16150f;border:2px solid #16150f;font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;letter-spacing:.04em;padding:4px 34px;transform:rotate(9deg);transition:transform .3s ease;white-space:nowrap}
-  .index-row:hover .pv-spoiler{transform:rotate(4deg) translateX(-7px)}
   .pv-peek{position:absolute;left:9px;bottom:8px;z-index:8;background:rgba(18,17,12,.88);color:#f2eee1;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700;padding:4px 10px;white-space:nowrap}
   .pv-peek b{color:var(--yellow)}
   @media(max-width:640px){.preview{height:172px}}
@@ -677,7 +677,6 @@
             <span class="pv-corner tl"></span><span class="pv-corner br"></span>
             <span class="pv-scan"></span>
           </span>
-          <span class="pv-spoiler">SPOILER DIKIT</span>
           <span class="pv-peek">kameramu bisa <b>lihat</b> →</span>
         </span>
         <span class="row-cta"><span class="tag ai">COMPUTER VISION</span><span class="play-btn">▶ Main sekarang</span></span>
@@ -694,7 +693,6 @@
             <span class="pv-cube"></span>
             <span class="pv-speed">SKOR <b>???</b></span>
           </span>
-          <span class="pv-spoiler">SPOILER DIKIT</span>
           <span class="pv-peek">kubusnya <b>ngebut</b> →</span>
         </span>
         <span class="row-cta"><span class="tag game">GAME 3D</span><span class="play-btn">▶ Main sekarang</span></span>
@@ -711,7 +709,6 @@
             </span>
             <span class="pv-qmark">?</span>
           </span>
-          <span class="pv-spoiler">SPOILER DIKIT</span>
           <span class="pv-peek">jawabannya <b>ngawur</b> →</span>
         </span>
         <span class="row-cta"><span class="tag web">KUIS SERU</span><span class="play-btn">▶ Main sekarang</span></span>
@@ -741,7 +738,6 @@
             <span class="pv-heart" style="left:22%;top:38%">♥</span>
             <span class="pv-heart h2" style="right:20%;top:30%">♥</span>
           </span>
-          <span class="pv-spoiler">SPOILER DIKIT</span>
           <span class="pv-peek">Bim lagi <b>nunggu dielus</b> →</span>
         </span>
         <span class="row-cta"><span class="tag game">VIRTUAL PET</span><span class="play-btn">▶ Main sekarang</span></span>
@@ -758,7 +754,6 @@
             </span>
             <span class="pv-note">♪</span><span class="pv-note n2">♫</span>
           </span>
-          <span class="pv-spoiler">SPOILER DIKIT</span>
           <span class="pv-peek">tutsnya <b>beneran bunyi</b> →</span>
         </span>
         <span class="row-cta"><span class="tag lab">WEB AUDIO</span><span class="play-btn">▶ Main sekarang</span></span>
@@ -1167,9 +1162,9 @@ var routes={
 var legacy={"#yolo":"#/vision-cam","#game":"#/neon-lane","#peta":"#/virtual-pet-bim","#belajar":"#/kuis","#lab":"#/mini-piano"};
 var titles={"view-catalog":"Aden — Portofolio Interaktif","view-vision-cam":"Vision Cam — Aden","view-neon-lane":"Neon Lane — Aden","view-kuis":"Kuis Ngakak & Umum — Aden","view-virtual-pet-bim":"Virtual Pet Bim — Aden","view-mini-piano":"Mini Piano — Aden"};
 var currentView="view-catalog";
-function applyRoute(){
-  var hash=window.location.hash||"";
-  if(legacy[hash]){window.location.replace(legacy[hash]);return}
+function applyRoute(hashOverride){
+  var hash=(typeof hashOverride==="string"?hashOverride:window.location.hash)||"";
+  if(legacy[hash])hash=legacy[hash];
   var key=hash.replace(/^#/,"");
   var viewId=routes[key];
   var anchor=null;
@@ -1186,8 +1181,25 @@ function applyRoute(){
   /* canvas 3D menyesuaikan ukuran halaman barunya */
   setTimeout(function(){window.dispatchEvent(new Event("resize"))},60);
 }
-window.addEventListener("hashchange",applyRoute);
+window.addEventListener("hashchange",function(){applyRoute()});
+window.addEventListener("popstate",function(){applyRoute()});
 window.__currentView=function(){return currentView};
+/* Di webview HP / iframe, klik tautan hash (#/vision-cam) kadang tidak
+   memicu hashchange sama sekali, jadi tombol "Main sekarang" terasa mati.
+   Tangkap kliknya dan pindahkan halaman secara manual; URL diperbarui
+   lewat pushState bila diizinkan, tapi perpindahan tidak bergantung padanya. */
+document.addEventListener("click",function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var link=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!link)return;
+  var href=link.getAttribute("href");
+  if(!href||href==="#")return;
+  e.preventDefault();
+  try{
+    if(window.location.hash!==href)history.pushState(null,"",href);
+  }catch(err){/* URL tidak bisa diubah di webview ini — abaikan, halaman tetap pindah */}
+  applyRoute(href);
+});
 
 /* ================= VISION CAM ================= */
 (function(){
