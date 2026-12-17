@@ -125,7 +125,7 @@
   .window-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:2px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:.74rem}
   .window-bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);display:inline-block}
   .window-bar i:nth-child(1){background:var(--orange)}.window-bar i:nth-child(2){background:var(--yellow)}.window-bar i:nth-child(3){background:var(--lime)}
-  .window-bar span{margin-left:8px;color:var(--muted)}
+  .window-bar span{margin-left:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .window-body{position:relative;height:300px;background:linear-gradient(#9fd8ef 0 34%,#5b5b52 34% 100%)}
   [data-theme="dark"] .window-body{background:linear-gradient(#274b63 0 34%,#3c3c35 34% 100%)}
   .mini-road{position:absolute;left:16%;right:16%;top:34%;bottom:0;background:#33322d;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
@@ -698,3 +698,191 @@
     .index-row{padding:20px 10px}
     .index-row .preview{height:164px}
   }
+
+  /* ===== hero: ponsel pull-down (tangan dari notch menarik layar) =====
+     Siklus 5,2 dtk: diam -> tangan turun dari dynamic island -> cubit ->
+     tarik permukaan sampai berkerut kayak kain -> tahan -> lepas,
+     konten memantul balik (overshoot) -> diam lagi.
+     Murni CSS transform/opacity: tetap jalan tanpa CDN, dijeda
+     IntersectionObserver (.anim-off) saat di luar layar, dan mati
+     total saat prefers-reduced-motion (aturan global di atas). */
+  .collage{min-height:548px}
+  .collage .window{inset:78px auto auto 0;width:63%}
+  .badge-rot{top:-10px;left:33%;right:auto;width:104px;height:104px}
+  .badge-core{top:25px;left:calc(33% + 35px);right:auto}
+  .sticker.s2{bottom:72px;left:-2px;right:auto;transform:rotate(-4deg)}
+  .sticker.s3{bottom:8px;left:118px}
+  @media(max-width:920px){.collage{min-height:524px}}
+  @media(max-width:640px){
+    .collage{min-height:502px}
+    .collage .window{inset:88px auto auto 0;width:60%}
+    .badge-rot{left:27%;width:92px;height:92px}
+    .badge-core{left:calc(27% + 29px);top:21px}
+    .sticker.s1{font-size:1.05rem}
+    .sticker.s2{bottom:58px;font-size:.92rem}
+    .sticker.s3{left:82px;font-size:.72rem}
+  }
+
+  .pull-phone{position:absolute;top:2px;right:4px;width:222px;height:462px;z-index:6;
+    cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:rgba(255,74,28,.25)}
+  .pull-phone:active{cursor:grabbing}
+  .pull-phone:focus-visible{outline:3px solid var(--blue);outline-offset:5px;border-radius:42px}
+  @media(max-width:640px){.pull-phone{width:194px;height:446px;right:14px}.phone-surface{padding:40px 13px 38px}.phone-title{font-size:1.1rem}.phone-featured .mini-scene{height:26px}.phone-hello{font-size:.54rem}}
+  .pull-phone-float{width:100%;height:100%;transform-origin:50% 92%;
+    animation:phoneFloat 5.2s ease-in-out infinite}
+  @keyframes phoneFloat{
+    0%,30%,88%,100%{transform:rotate(2.4deg) translateY(0)}
+    54%,62%{transform:rotate(3.7deg) translateY(5px)}
+    71%{transform:rotate(1.5deg) translateY(-3px)}
+  }
+  .phone-body{position:absolute;inset:0;background:#16150f;border:3px solid var(--line);
+    border-radius:40px;box-shadow:11px 12px 0 var(--shadow);padding:9px}
+  .phone-body::before,.phone-body::after{content:"";position:absolute;right:-7px;width:5px;
+    background:var(--line);border-radius:3px}
+  .phone-body::before{top:112px;height:62px}
+  .phone-body::after{top:188px;height:42px}
+  .phone-screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;
+    background:linear-gradient(165deg,#ffd9e8 0%,#ffe9c9 44%,#c9eaff 100%);color:#16150f}
+
+  /* permukaan katalog yang ditarik: melar dari titik cubit di bawah notch */
+  .phone-surface{position:absolute;inset:0;padding:42px 15px 40px;
+    transform-origin:50% 88px;will-change:transform;
+    animation:clothPull 5.2s ease-in-out infinite}
+  @keyframes clothPull{
+    0%,30%{transform:translateY(0) scaleY(1) skewX(0deg)}
+    36%{transform:translateY(3px) scaleY(1.012) skewX(-.2deg)}
+    54%{transform:translateY(27px) scaleY(1.078) skewX(-.9deg)}
+    62%{transform:translateY(24px) scaleY(1.07) skewX(-.7deg)}
+    70%{transform:translateY(-8px) scaleY(.981) skewX(.55deg)}
+    78%{transform:translateY(4px) scaleY(1.009) skewX(-.25deg)}
+    86%,100%{transform:translateY(0) scaleY(1) skewX(0deg)}
+  }
+  .phone-status{position:absolute;top:14px;left:20px;right:20px;display:flex;
+    justify-content:space-between;font-family:"IBM Plex Mono",monospace;
+    font-size:.66rem;font-weight:700;letter-spacing:.04em}
+  .phone-hello{font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:700;
+    letter-spacing:.22em;color:#8a4a6b}
+  .phone-title{font-size:1.24rem;font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:3px 0 9px}
+  .phone-title em{font-style:normal;background:var(--yellow);border:2px solid #16150f;padding:0 .14em}
+  .phone-search{background:rgba(255,253,244,.82);border:2px solid #16150f;border-radius:999px;
+    padding:6px 13px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:700;color:#55534a}
+  .phone-card{animation:cardLag 5.2s ease-in-out infinite}
+  .phone-card.lag1{animation-delay:-.05s}.phone-card.lag2{animation-delay:-.1s}
+  .phone-card.lag3{animation-delay:-.15s}.phone-card.lag4{animation-delay:-.2s}
+  @keyframes cardLag{
+    0%,34%{transform:translateY(0) rotate(var(--r,0deg))}
+    54%{transform:translateY(7px) rotate(var(--r,0deg))}
+    62%{transform:translateY(6px) rotate(var(--r,0deg))}
+    70%{transform:translateY(-4px) rotate(var(--r,0deg))}
+    80%,100%{transform:translateY(0) rotate(var(--r,0deg))}
+  }
+  .phone-featured{--r:-1deg;margin-top:10px;background:var(--lime);border:2.5px solid #16150f;
+    border-radius:16px;box-shadow:4px 4px 0 rgba(22,21,15,.85);padding:8px 12px}
+  .phone-featured b{display:block;font-size:.92rem;letter-spacing:-.01em}
+  .phone-featured small{font-family:"IBM Plex Mono",monospace;font-size:.58rem;font-weight:700;white-space:nowrap}
+  .phone-featured .mini-scene{position:relative;height:34px;margin-top:6px;border:2px solid #16150f;
+    border-radius:10px;overflow:hidden;background:linear-gradient(#8fd3ee 0 42%,#45453f 42% 100%)}
+  .phone-featured .mini-scene::before{content:"";position:absolute;left:26%;right:26%;top:42%;bottom:0;
+    background:#2e2e2a;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+  .phone-featured .mini-scene::after{content:"orang 94%";position:absolute;left:12%;bottom:22%;
+    border:2.5px solid var(--lime);background:rgba(22,21,15,.25);color:#fff;
+    font-family:"IBM Plex Mono",monospace;font-size:.54rem;font-weight:700;padding:9px 5px 2px}
+  .phone-list{display:grid;gap:6px;margin-top:8px}
+  .phone-row{display:flex;align-items:center;gap:10px;background:#fffdf4;border:2.5px solid #16150f;
+    border-radius:14px;box-shadow:3px 3px 0 rgba(22,21,15,.85);padding:5px 11px}
+  .phone-row b{display:block;font-size:.82rem;white-space:nowrap;line-height:1.15;letter-spacing:-.01em}
+  .phone-row small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.54rem;font-weight:700;color:#55534a;white-space:nowrap}
+  .phone-row .chev{margin-left:auto;font-weight:800;color:var(--orange)}
+  .phone-thumb{flex:none;width:28px;height:28px;border:2px solid #16150f;border-radius:9px;position:relative;overflow:hidden}
+  .phone-thumb.neon{background:#141a45}
+  .phone-thumb.neon::after{content:"";position:absolute;left:10px;bottom:6px;width:13px;height:13px;
+    background:var(--orange);border:2px solid #16150f;border-radius:3px}
+  .phone-thumb.path{background-color:#fffdf4;background-image:linear-gradient(rgba(22,21,15,.18) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(22,21,15,.18) 1.5px,transparent 1.5px);background-size:9px 9px}
+  .phone-thumb.path::after{content:"";position:absolute;left:5px;bottom:7px;width:22px;height:5px;border-radius:99px;
+    background:repeating-linear-gradient(90deg,var(--orange) 0 6px,transparent 6px 10px);transform:rotate(-24deg)}
+  .phone-thumb.piano{background:repeating-linear-gradient(90deg,#fffdf4 0 6px,#8a8271 6px 7.5px)}
+  .phone-thumb.piano::after{content:"";position:absolute;inset:0;height:56%;
+    background:repeating-linear-gradient(90deg,transparent 0 4px,#101014 4px 8px,transparent 8px 13px)}
+
+  /* lipatan kain radial dari titik cubit + bayangan bibir permukaan */
+  .phone-wrinkle{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;
+    background:
+      radial-gradient(ellipse 92px 48px at 50% 92px,rgba(22,21,15,.30),transparent 70%),
+      repeating-conic-gradient(from 168deg at 50% 92px,
+        rgba(22,21,15,.20) 0deg 1.6deg,transparent 1.6deg 13deg,
+        rgba(255,255,255,.38) 13deg 14.5deg,transparent 14.5deg 26deg);
+    -webkit-mask-image:radial-gradient(ellipse 80% 48% at 50% 92px,#000 28%,transparent 78%);
+    mask-image:radial-gradient(ellipse 80% 48% at 50% 92px,#000 28%,transparent 78%);
+    animation:wrinkleFade 5.2s ease-in-out infinite}
+  @keyframes wrinkleFade{
+    0%,32%{opacity:0}
+    54%,62%{opacity:.92}
+    70%{opacity:.16}
+    80%,100%{opacity:0}
+  }
+  .phone-lip{position:absolute;top:78px;left:50%;width:138px;height:30px;margin-left:-69px;z-index:19;
+    pointer-events:none;border-radius:50%;opacity:0;
+    background:radial-gradient(ellipse at 50% 50%,rgba(22,21,15,.34),transparent 68%);
+    animation:lipStretch 5.2s ease-in-out infinite}
+  @keyframes lipStretch{
+    0%,32%{opacity:0;transform:scaleX(.55) translateY(-4px)}
+    54%,62%{opacity:1;transform:scaleX(1.12) translateY(40px)}
+    70%{opacity:.25;transform:scaleX(.8) translateY(-6px)}
+    80%,100%{opacity:0;transform:scaleX(.55) translateY(-4px)}
+  }
+
+  /* tangan SVG yang keluar dari balik dynamic island */
+  .pull-hand{position:absolute;top:0;left:50%;width:118px;margin-left:-59px;z-index:30;
+    pointer-events:none;transform-origin:50% 0;will-change:transform;
+    transform:translateY(-140px) rotate(-5deg);
+    filter:drop-shadow(0 10px 10px rgba(22,21,15,.28));
+    animation:handPull 5.2s ease-in-out infinite}
+  .pull-hand svg{display:block;width:100%;height:auto}
+  @keyframes handPull{
+    0%,13%{transform:translateY(-140px) rotate(-5deg) scale(1)}
+    27%{transform:translateY(-37px) rotate(-1deg) scale(1)}
+    34%{transform:translateY(-32px) rotate(0deg) scale(.965)}
+    54%{transform:translateY(16px) rotate(2.2deg) scale(1)}
+    62%{transform:translateY(13px) rotate(2deg) scale(1)}
+    70%{transform:translateY(-86px) rotate(-4deg) scale(1)}
+    78%,100%{transform:translateY(-140px) rotate(-5deg) scale(1)}
+  }
+  .phone-island{position:absolute;top:11px;left:50%;margin-left:-43px;width:86px;height:25px;
+    background:#0b0b0d;border-radius:999px;z-index:40}
+  .phone-island::after{content:"";position:absolute;top:50%;right:13px;width:9px;height:9px;
+    margin-top:-4.5px;border-radius:50%;background:#2b3a9e;box-shadow:inset 0 0 0 2px #10142e}
+  .touch-dot{position:absolute;top:85px;left:50%;width:15px;height:15px;margin-left:-7.5px;z-index:35;
+    border-radius:50%;background:rgba(90,90,90,.55);border:2px solid rgba(255,255,255,.9);
+    pointer-events:none;opacity:0;animation:dotPull 5.2s ease-in-out infinite}
+  @keyframes dotPull{
+    0%,25%{opacity:0;transform:translateY(-8px) scale(.6)}
+    32%{opacity:.9;transform:translateY(0) scale(1)}
+    54%{opacity:.9;transform:translateY(49px) scale(1)}
+    62%{opacity:.9;transform:translateY(46px) scale(1)}
+    68%,100%{opacity:0;transform:translateY(8px) scale(.6)}
+  }
+  .phone-hint{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);z-index:45;
+    background:#16150f;color:#f2eee1;border:2px solid rgba(255,255,255,.8);border-radius:999px;
+    font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;padding:5px 12px;
+    white-space:nowrap;pointer-events:none;animation:hintFade 5.2s ease-in-out infinite}
+  .phone-hint b{color:var(--yellow)}
+  @keyframes hintFade{
+    0%,24%{opacity:1}
+    34%,72%{opacity:.25}
+    84%,100%{opacity:1}
+  }
+
+  /* saat diseret manual: animasi otomatis berhenti, JS yang menggerakkan */
+  .pull-phone.is-dragging .phone-surface,
+  .pull-phone.is-dragging .pull-hand,
+  .pull-phone.is-dragging .phone-wrinkle,
+  .pull-phone.is-dragging .phone-lip,
+  .pull-phone.is-dragging .touch-dot,
+  .pull-phone.is-dragging .phone-card{animation:none}
+  .pull-phone.springing .phone-surface,
+  .pull-phone.springing .pull-hand{
+    transition:transform .58s cubic-bezier(.34,1.8,.64,1)}
+  .pull-phone.springing .phone-wrinkle,
+  .pull-phone.springing .phone-lip,
+  .pull-phone.springing .touch-dot{
+    transition:opacity .42s ease,transform .58s cubic-bezier(.34,1.8,.64,1)}

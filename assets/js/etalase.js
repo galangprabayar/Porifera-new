@@ -72,6 +72,7 @@ if(hasGsap){
     .from(".hero p.lead",{y:22,opacity:0,duration:.6},"-=.42")
     .from(".hero .cta-row .btn",{y:18,opacity:0,duration:.5,stagger:.08,clearProps:"transform,opacity"},"-=.4")
     .from(".collage .window",{y:36,opacity:0,rotate:4,duration:.75,clearProps:"opacity"},"-=.55")
+    .from(".pull-phone",{y:48,opacity:0,rotate:7,duration:.85,clearProps:"transform,opacity"},"-=.62")
     .from(".collage .sticker",{scale:.6,opacity:0,duration:.5,stagger:.09,ease:"back.out(1.8)",clearProps:"opacity"},"-=.45")
     .from(".catalog-strip",{y:30,opacity:0,duration:.65,clearProps:"opacity"},"-=.35");
 
