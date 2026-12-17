@@ -417,8 +417,8 @@
       </a>
       <a class="index-row" href="#belajar" data-cat="web">
         <span class="no">/04</span>
-        <span><h3>Belajar 60 Detik</h3><p>Kuis kilat ML, Python, dan Web + timer fokus buat sesi belajar.</p></span>
-        <span class="tag web">WEB BELAJAR</span><span class="arrow">↗</span>
+        <span><h3>Kuis Ngakak &amp; Umum</h3><p>Tebak-tebakan ala Cak Lontong + pengetahuan umum buat semua orang. Plus timer fokus.</p></span>
+        <span class="tag web">KUIS SERU</span><span class="arrow">↗</span>
       </a>
       <a class="index-row" href="#lab" data-cat="lab">
         <span class="no">/05</span>
@@ -592,23 +592,24 @@
   <section id="belajar">
     <div class="sec-head reveal">
       <span class="sec-num">05 / WEB BELAJAR</span>
-      <h2>Belajar 60 detik, <span class="hl">tanpa ngantuk.</span></h2>
+      <h2>Kuis ngakak, <span class="hl">jangan mikir keras.</span></h2>
     </div>
     <div class="duo">
       <div class="panel reveal">
         <div class="panel-head">
           <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
-          <span class="title">kuis-kilat</span>
+          <span class="title">tebak-tebakan — mikir santai aja</span>
           <span class="live">SKOR <span id="quizScore">0</span></span>
         </div>
         <div class="quiz-body">
-          <div class="filters" style="margin-bottom:18px" role="group" aria-label="Topik kuis">
-            <button class="chip active" type="button" data-topic="ml">Machine Learning</button>
-            <button class="chip" type="button" data-topic="py">Python</button>
-            <button class="chip" type="button" data-topic="web">Web Dev</button>
+          <p class="note" style="margin:0 0 16px;font-size:.86rem">Soalnya buat semua orang — tebak-tebakan ngawur tapi masuk akal, sama pengetahuan umum. Yang penting berani nebak dulu.</p>
+          <div class="filters" style="margin-bottom:18px" role="group" aria-label="Mode kuis">
+            <button class="chip active" type="button" data-topic="ngakak">Ala Cak Lontong</button>
+            <button class="chip" type="button" data-topic="umum">Pengetahuan Umum</button>
+            <button class="chip" type="button" data-topic="indo">Indonesia &amp; Sehari-hari</button>
           </div>
           <div class="quiz-top">
-            <span class="mono" id="quizStep" style="font-size:.82rem;font-weight:700">Soal 1/3</span>
+            <span class="mono" id="quizStep" style="font-size:.82rem;font-weight:700">Soal 1/8</span>
             <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
           </div>
           <p class="quiz-q" id="quizQ"></p>
@@ -887,23 +888,34 @@ yoloIO.observe($("#roadStage"));
 
 /* ============ QUIZ ============ */
 var quizData={
-  ml:[
-    {q:"Apa kepanjangan dari IoU dalam object detection?",opts:["Intersection over Union","Input over Output","Index of Uncertainty"],a:0,why:"IoU = luas irisan dibagi luas gabungan antara bounding box prediksi dan ground truth. Makin dekat ke 1, makin pas kotaknya."},
-    {q:"Dataset RDD2022 dipakai untuk mendeteksi apa?",opts:["Wajah manusia","Kerusakan jalan","Plat nomor kendaraan"],a:1,why:"RDD2022 (Road Damage Dataset) berisi citra jalan berlabel retak memanjang, retak melintang, retak buaya, dan lubang."},
-    {q:"Kenapa data training dan data uji harus dipisah?",opts:["Biar file-nya rapi","Supaya GPU lebih ringan","Mengukur generalisasi ke data baru"],a:2,why:"Data uji yang belum pernah dilihat model menunjukkan kemampuan generalisasi — bukan sekadar menghafal data training."}
+  ngakak:[
+    {q:"Kenapa pohon kelapa di depan rumah harus ditebang?",opts:["Biar nggak ada yang manjat","Soalnya kalau dicabut, berat","Karena kelapanya sudah tua"],a:1,why:"Logikanya sederhana: pohon sebesar itu kalau dicabut ya berat banget. Makanya ditebang aja."},
+    {q:"Apa bedanya sarung sama kotak?",opts:["Sarung bisa kotak-kotak, kotak nggak bisa sarung-sarung","Sarung lebih mahal dari kotak","Kotak bisa dipakai tidur, sarung nggak"],a:0,why:"Sarung motifnya bisa kotak-kotak. Tapi kotak motif sarung-sarung? Nggak pernah ada."},
+    {q:"Kenapa ayam kalau berkokok matanya merem?",opts:["Silau kena matahari pagi","Masih ngantuk berat","Karena sudah hafal teksnya"],a:2,why:"Ayam itu profesional. Teks kokoknya sudah di luar kepala, nggak perlu baca lagi."},
+    {q:"Buah apa yang paling durhaka?",opts:["Pisang raja","Melon kundang","Apel malang"],a:1,why:"Melon kundang — plesetan Malin Kundang, anak yang durhaka sama ibunya. Buahnya ikut-ikutan."},
+    {q:"Kota apa yang rasanya paling pahit?",opts:["Parepare","Salatiga","Singkawang"],a:0,why:"Parepare. Satu pare aja sudah pahit, ini parenya dobel."},
+    {q:"Kenapa ban mobil bentuknya bulat, bukan kotak?",opts:["Biar gampang dipompa","Karena pabriknya cuma bisa bikin bulat","Kalau kotak, naik mobil rasanya kayak naik tangga"],a:2,why:"Ban kotak bakal jedug-jedug tiap sudutnya nyentuh jalan. Penumpangnya yang protes duluan."},
+    {q:"Ikan apa yang matanya paling banyak?",opts:["Ikan lele","Ikan teri sekilo","Ikan koi"],a:1,why:"Ikan teri sekilo isinya ratusan ekor. Matanya tinggal dikali dua — menang telak."},
+    {q:"Benda apa yang makin diisi malah makin ringan?",opts:["Galon air","Koper liburan","Balon"],a:2,why:"Balon diisi udara malah melayang naik. Beda sama koper liburan, diisi dikit aja langsung nggak bisa ditutup."}
   ],
-  py:[
-    {q:"Apa hasil dari len([1, 2, [3, 4]])?",opts:["4","3","Error"],a:1,why:"List terluar punya 3 elemen: 1, 2, dan [3, 4]. List di dalam dihitung satu elemen."},
-    {q:"Library Python paling populer untuk deep learning?",opts:["PyTorch","Flask","Pandas"],a:0,why:"PyTorch adalah framework deep learning yang dipakai YOLO. Pandas untuk data tabular, Flask untuk web."},
-    {q:"Simbol apa untuk komentar satu baris di Python?",opts:["//","/* */","#"],a:2,why:"Di Python komentar diawali tanda pagar #. Simbol // adalah pembagian bulat (floor division)."}
+  umum:[
+    {q:"Planet apa yang paling dekat dengan Matahari?",opts:["Venus","Merkurius","Mars"],a:1,why:"Merkurius adalah planet terdekat dari Matahari, makanya suhu siangnya bisa sangat panas."},
+    {q:"Ibu kota negara Australia itu apa?",opts:["Canberra","Sydney","Melbourne"],a:0,why:"Banyak yang jawab Sydney karena paling terkenal, tapi ibu kota resminya Canberra."},
+    {q:"Organ tubuh apa yang bertugas memompa darah ke seluruh badan?",opts:["Paru-paru","Hati","Jantung"],a:2,why:"Jantung memompa darah tanpa henti, sekitar 100 ribu kali sehari."},
+    {q:"Benua apa yang paling besar di dunia?",opts:["Afrika","Asia","Amerika"],a:1,why:"Asia adalah benua terbesar, baik dari luas wilayah maupun jumlah penduduknya — Indonesia ada di dalamnya."},
+    {q:"Gas apa yang diserap tumbuhan dari udara untuk fotosintesis?",opts:["Karbon dioksida","Oksigen","Nitrogen"],a:0,why:"Tumbuhan menyerap karbon dioksida dan melepaskan oksigen. Makanya pohon itu paru-paru gratis buat kita."},
+    {q:"Di permukaan laut, air mendidih pada suhu berapa?",opts:["90°C","80°C","100°C"],a:2,why:"Air mendidih di 100°C pada tekanan udara permukaan laut. Di pegunungan tinggi, titik didihnya lebih rendah."}
   ],
-  web:[
-    {q:"Di HTML, elemen apa untuk membuat tautan?",opts:["<link>","<a>","<href>"],a:1,why:"Elemen <a> dengan atribut href membuat hyperlink. <link> dipakai menghubungkan resource seperti CSS."},
-    {q:"Three.js dipakai untuk apa di browser?",opts:["Grafik 3D dengan WebGL","Mengirim email","Mengompres gambar"],a:0,why:"Three.js adalah library JavaScript untuk render 3D di browser lewat WebGL — game dan peta di halaman ini memakainya."},
-    {q:"CSS property untuk membuat sudut elemen melengkung?",opts:["corner-style","border-radius","roundness"],a:1,why:"border-radius mengatur kelengkungan sudut. Halaman ini memakainya di hampir semua kartu dan tombol."}
+  indo:[
+    {q:"Ibu kota Provinsi Jawa Tengah itu kota apa?",opts:["Solo","Semarang","Yogyakarta"],a:1,why:"Semarang — kota tempat portofolio ini dibuat. Lumpia dan bandeng prestonya jangan sampai kelewat."},
+    {q:"Rendang, masakan yang terkenal sampai ke luar negeri, berasal dari mana?",opts:["Sumatera Barat","Jawa Timur","Sulawesi Selatan"],a:0,why:"Rendang berasal dari Minangkabau, Sumatera Barat, dan pernah dinobatkan sebagai salah satu makanan terenak di dunia."},
+    {q:"Sila ketiga Pancasila bunyinya apa?",opts:["Kemanusiaan yang adil dan beradab","Keadilan sosial bagi seluruh rakyat Indonesia","Persatuan Indonesia"],a:2,why:"Sila ketiga adalah Persatuan Indonesia, dilambangkan pohon beringin."},
+    {q:"Gunung tertinggi di Indonesia namanya apa?",opts:["Gunung Semeru","Puncak Jaya","Gunung Kerinci"],a:1,why:"Puncak Jaya di Papua tingginya sekitar 4.884 meter, bahkan puncaknya diselimuti salju abadi."},
+    {q:"Alat musik angklung yang digoyang itu berasal dari daerah mana?",opts:["Jawa Barat","Bali","Kalimantan Selatan"],a:0,why:"Angklung berasal dari masyarakat Sunda di Jawa Barat dan terbuat dari bambu."},
+    {q:"Dua setengah jam itu berapa menit?",opts:["120 menit","250 menit","150 menit"],a:2,why:"Satu jam 60 menit, jadi 2,5 × 60 = 150 menit. Lumayan buat satu film plus iklan."}
   ]
 };
-var quizTopic="ml",quizIdx=0,quizScore=0,quizAnswered=false;
+var quizTopic="ngakak",quizIdx=0,quizScore=0,quizAnswered=false;
 function renderQuiz(){
   var items=quizData[quizTopic],item=items[quizIdx];
   quizAnswered=false;
@@ -931,13 +943,15 @@ function answerQuiz(i,btn){
   });
   if(correct){quizScore+=10;$("#quizScore").textContent=quizScore}
   var fb=$("#quizFeedback");
-  fb.innerHTML=(correct?"<b>Betul! +10 poin.</b> ":"<b>Belum tepat.</b> ")+item.why;
+  var praise=quizTopic==="ngakak"?"<b>Nah, itu dia! +10 poin.</b> ":"<b>Betul! +10 poin.</b> ";
+  var tease=quizTopic==="ngakak"?"<b>Mikirnya kejauhan…</b> ":"<b>Belum tepat.</b> ";
+  fb.innerHTML=(correct?praise:tease)+item.why;
   fb.classList.remove("hidden");
   $("#quizProgress").style.width=((quizIdx+1)/quizData[quizTopic].length*100)+"%";
   if(quizIdx<quizData[quizTopic].length-1){$("#quizNext").classList.remove("hidden")}
   else{
     $("#quizRestart").classList.remove("hidden");
-    toast("Kuis selesai! Skor total kamu: "+quizScore);
+    toast("Selesai! Skor total kamu: "+quizScore+" — jangan lupa napas, kebanyakan mikir santai.");
   }
 }
 $("#quizNext").addEventListener("click",function(){quizIdx++;renderQuiz()});
