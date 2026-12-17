@@ -101,8 +101,28 @@
   .btn.primary{background:var(--blue);color:#fff}
   [data-theme="dark"] .btn.primary{color:#10101c}
   .btn.orange{background:var(--orange);color:#fff}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted)}
-  .hero-meta b{color:var(--ink);font-size:1.15rem;display:block;font-family:"Bricolage Grotesque",sans-serif}
+  /* catalog stats strip */
+  .catalog-strip{display:grid;grid-template-columns:repeat(4,1fr);border:2.5px solid var(--line);background:var(--paper);box-shadow:8px 8px 0 var(--shadow);border-radius:18px;overflow:hidden;margin:10px 0 40px;transform:rotate(-.35deg)}
+  .catalog-stat{padding:20px 22px;text-decoration:none;display:flex;align-items:center;gap:16px;transition:background .16s,color .16s}
+  .catalog-stat+.catalog-stat{border-left:2.5px solid var(--line)}
+  .catalog-stat b{font-size:2.7rem;line-height:.95;letter-spacing:-.03em;font-weight:800}
+  .catalog-stat span{font-weight:700;font-size:.98rem;line-height:1.3}
+  .catalog-stat span i{font-style:normal;color:var(--orange);font-weight:800}
+  .catalog-stat:nth-child(1):hover{background:var(--yellow);color:#16150f}
+  .catalog-stat:nth-child(2):hover{background:var(--lime);color:#16150f}
+  .catalog-stat:nth-child(3):hover{background:var(--pink);color:#16150f}
+  .catalog-stat:nth-child(4):hover{background:var(--blue);color:#fff}
+  [data-theme="dark"] .catalog-stat:nth-child(4):hover{color:#10101c}
+  .catalog-stat:hover span i{color:inherit}
+  @media(max-width:760px){
+    .catalog-strip{grid-template-columns:repeat(2,1fr);margin-bottom:34px}
+    .catalog-stat{padding:16px;gap:12px}
+    .catalog-stat b{font-size:2.15rem}
+    .catalog-stat span{font-size:.9rem}
+    .catalog-stat:nth-child(odd){border-left:none}
+    .catalog-stat:nth-child(even){border-left:2.5px solid var(--line)}
+    .catalog-stat:nth-child(n+3){border-top:2.5px solid var(--line)}
+  }
 
   /* hero collage */
   .collage{position:relative;min-height:480px}
@@ -159,18 +179,26 @@
   .chip:hover{transform:translateY(-2px) rotate(-1deg)}
   .chip.active{background:var(--ink);color:var(--bg)}
   .index-list{border-top:2.5px solid var(--line)}
-  .index-row{display:grid;grid-template-columns:64px 1fr auto auto;gap:18px;align-items:center;padding:24px 14px;border-bottom:2.5px solid var(--line);text-decoration:none;transition:background .18s,padding-left .18s;position:relative}
+  .index-row{display:grid;grid-template-columns:64px 1fr auto auto;grid-template-areas:"no main tag play";gap:18px;align-items:center;padding:24px 14px;border-bottom:2.5px solid var(--line);text-decoration:none;transition:background .18s,padding-left .18s;position:relative}
   .index-row:hover{background:var(--paper);padding-left:28px}
-  .index-row .no{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem}
+  .index-row .no{grid-area:no;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem}
+  .index-row>:nth-child(2){grid-area:main;min-width:0}
   .index-row h3{margin:0;font-size:clamp(1.45rem,3.6vw,2.4rem);letter-spacing:-.02em;line-height:1.02}
   .index-row p{margin:5px 0 0;color:var(--muted);font-size:.98rem}
-  .index-row .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:2px solid var(--line);padding:5px 11px;border-radius:999px;white-space:nowrap}
-  .index-row .arrow{font-size:1.7rem;font-weight:800;transition:transform .2s}
-  .index-row:hover .arrow{transform:translate(4px,-4px) rotate(8deg);color:var(--orange)}
+  .index-row .tag{grid-area:tag;font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:2px solid var(--line);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .play-btn{grid-area:play;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:11px 19px;font-weight:800;font-size:.96rem;box-shadow:4px 4px 0 var(--shadow);white-space:nowrap;transition:transform .16s,background .16s,color .16s,box-shadow .16s}
+  .index-row:hover .play-btn{transform:translate(-2px,-2px) rotate(-1.5deg);background:var(--yellow);color:#16150f;box-shadow:6px 6px 0 var(--shadow)}
+  .index-row:active .play-btn{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
   .tag.ai{background:var(--lime);color:#16150f}.tag.game{background:var(--yellow);color:#16150f}
   .tag.web{background:var(--pink);color:#16150f}.tag.lab{background:var(--blue);color:#fff}
+  [data-theme="dark"] .tag.lab{color:#10101c}
   .index-row.hide{display:none}
-  @media(max-width:640px){.index-row{grid-template-columns:40px 1fr auto}.index-row .tag{display:none}}
+  @media(max-width:860px){.index-row{grid-template-columns:48px 1fr auto;grid-template-areas:"no main play"}.index-row .tag{display:none}}
+  @media(max-width:640px){
+    .index-row{grid-template-columns:38px 1fr;grid-template-areas:"no main" ". play";gap:14px;padding:20px 10px}
+    .index-row:hover{padding-left:16px}
+    .play-btn{justify-self:start;padding:9px 17px;font-size:.92rem}
+  }
 
   /* project panels */
   .panel{background:var(--paper);border:2.5px solid var(--line);border-radius:22px;box-shadow:9px 9px 0 var(--shadow);overflow:hidden}
@@ -305,6 +333,28 @@
   .tool-tags span{border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:700;background:var(--bg);transition:transform .15s,background .15s;cursor:default}
   .tool-tags span:hover{transform:translateY(-4px) rotate(-2deg);background:var(--yellow);color:#16150f}
 
+  /* bottom catalog index */
+  .catalog-index{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .index-tile{border:2.5px solid var(--line);border-radius:18px;padding:20px;min-height:176px;display:flex;flex-direction:column;text-decoration:none;box-shadow:6px 6px 0 var(--shadow);transition:transform .18s,box-shadow .18s;color:#16150f}
+  .index-tile:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:9px 10px 0 var(--shadow)}
+  .index-tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+  .index-tile:nth-child(1){background:#a8d92e}
+  .index-tile:nth-child(2){background:#ffc700}
+  .index-tile:nth-child(3){background:#ff9ec4}
+  .index-tile:nth-child(4){background:#2438ff;color:#fff}
+  .index-tile:nth-child(5){background:#ff4a1c;color:#fff}
+  .index-tile .tile-no{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+  .index-tile h3{margin:16px 0 6px;font-size:1.28rem;line-height:1.12;letter-spacing:-.015em}
+  .index-tile .tile-cat{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;opacity:.78}
+  .index-tile .tile-go{margin-top:auto;padding-top:18px;font-weight:800;font-size:.95rem;white-space:nowrap}
+  @media(max-width:1020px){.catalog-index{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){
+    .catalog-index{grid-template-columns:repeat(2,1fr);gap:13px}
+    .index-tile{min-height:154px;padding:16px}
+    .index-tile:nth-child(5){grid-column:span 2;min-height:132px}
+    .index-tile h3{font-size:1.16rem}
+  }
+
   /* footer */
   footer{margin-top:96px;border-top:2.5px solid var(--line);background:var(--ink);color:var(--bg);position:relative;z-index:1;overflow:hidden}
   .foot-inner{padding:64px 0 40px}
@@ -329,7 +379,7 @@
   <div class="wrap nav">
     <a class="logo" href="#home">ADEN<sup>®</sup></a>
     <nav aria-label="Navigasi utama">
-      <a href="#project">Project</a>
+      <a href="#project">Katalog</a>
       <a href="#yolo">AI Jalan</a>
       <a href="#game">Game 3D</a>
       <a href="#peta">Peta 3D</a>
@@ -350,13 +400,8 @@
       <div class="hero-sub">bikin web yang <span class="rotator" id="rotator">hidup.</span></div>
       <p class="lead">Halo, aku <b>Aden</b> — mahasiswa Informatika yang lagi ngulik <b>deep learning</b>, <b>software engineering</b>, dan hal-hal interaktif di browser. Portofolio ini nggak cuma buat dibaca: <b>dimainkan, diputar, dan diutak-atik</b> juga bisa.</p>
       <div class="cta-row">
-        <a class="btn primary" href="#project">Jelajahi project ↓</a>
+        <a class="btn primary" href="#project">Lihat katalog ↓</a>
         <a class="btn orange" href="#game">▶ Main game 3D</a>
-      </div>
-      <div class="hero-meta">
-        <div><b>5</b>project interaktif</div>
-        <div><b>YOLOv11s</b>riset skripsi</div>
-        <div><b>100%</b>bisa diklik-klik</div>
       </div>
     </div>
     <div class="collage" id="collage" aria-label="Kolase project Aden">
@@ -378,6 +423,14 @@
       <div class="sticker s3" data-drag>stiker ini bisa digeser ↕</div>
     </div>
   </div>
+
+  <!-- CATALOG STATS -->
+  <nav class="catalog-strip" aria-label="Statistik katalog project">
+    <a class="catalog-stat" href="#project"><b>05</b><span>project bisa<br/>dimainkan <i>↗</i></span></a>
+    <a class="catalog-stat" href="#yolo"><b>01</b><span>demo YOLO<br/>deteksi jalan <i>↗</i></span></a>
+    <a class="catalog-stat" href="#game"><b>01</b><span>game 3D<br/>Neon Lane <i>↗</i></span></a>
+    <a class="catalog-stat" href="#belajar"><b>01</b><span>kuis ngakak<br/>&amp; umum <i>↗</i></span></a>
+  </nav>
 </main>
 
 <div class="marquee-clip" aria-hidden="true"><div class="marquee">
@@ -388,10 +441,10 @@
   <!-- PROJECT INDEX -->
   <section id="project">
     <div class="sec-head reveal">
-      <span class="sec-num">01 / INDEX</span>
-      <h2>Project yang bisa <span class="hl">dimainkan</span></h2>
+      <span class="sec-num">01 / KATALOG</span>
+      <h2>Katalog project yang bisa <span class="hl">dimainkan</span></h2>
     </div>
-    <p class="sec-desc reveal" style="margin-bottom:26px">Campuran project asli dan eksperimen seru. Semuanya jalan langsung di halaman ini — nggak ada tombol “demo” yang cuma pajangan.</p>
+    <p class="sec-desc reveal" style="margin-bottom:26px">Etalase isinya lima project — campuran riset asli dan eksperimen seru. Nggak usah mikir lama: pilih satu, tekan <b>Main sekarang</b>, langsung jalan di halaman ini.</p>
     <div class="filters reveal" role="group" aria-label="Filter project">
       <button class="chip active" type="button" data-filter="all">Semua</button>
       <button class="chip" type="button" data-filter="ai">AI / Deep Learning</button>
@@ -403,27 +456,27 @@
       <a class="index-row" href="#yolo" data-cat="ai">
         <span class="no">/01</span>
         <span><h3>Deteksi Kerusakan Jalan</h3><p>YOLOv11s + modifikasi loss function di dataset RDD2022 — riset skripsiku.</p></span>
-        <span class="tag ai">DEEP LEARNING</span><span class="arrow">↗</span>
+        <span class="tag ai">DEEP LEARNING</span><span class="play-btn">▶ Main sekarang</span>
       </a>
       <a class="index-row" href="#game" data-cat="game">
         <span class="no">/02</span>
         <span><h3>Neon Lane — Game 3D</h3><p>Runner tiga jalur pakai Three.js. Kumpulkan koin, lompat, jangan nabrak.</p></span>
-        <span class="tag game">GAME 3D</span><span class="arrow">↗</span>
+        <span class="tag game">GAME 3D</span><span class="play-btn">▶ Main sekarang</span>
       </a>
       <a class="index-row" href="#peta" data-cat="game">
         <span class="no">/03</span>
         <span><h3>Peta 3D Semarang</h3><p>Kota mini stilasi yang bisa diputar, di-zoom, dan dijelajahi pin-nya.</p></span>
-        <span class="tag game">PETA 3D</span><span class="arrow">↗</span>
+        <span class="tag game">PETA 3D</span><span class="play-btn">▶ Main sekarang</span>
       </a>
       <a class="index-row" href="#belajar" data-cat="web">
         <span class="no">/04</span>
         <span><h3>Kuis Ngakak &amp; Umum</h3><p>Tebak-tebakan ala Cak Lontong + pengetahuan umum buat semua orang. Plus timer fokus.</p></span>
-        <span class="tag web">KUIS SERU</span><span class="arrow">↗</span>
+        <span class="tag web">KUIS SERU</span><span class="play-btn">▶ Main sekarang</span>
       </a>
       <a class="index-row" href="#lab" data-cat="lab">
         <span class="no">/05</span>
         <span><h3>Lab Kecil</h3><p>Pad synth dan generator palet warna — mainan kecil buat otak kanan.</p></span>
-        <span class="tag lab">EKSPERIMEN</span><span class="arrow">↗</span>
+        <span class="tag lab">EKSPERIMEN</span><span class="play-btn">▶ Main sekarang</span>
       </a>
     </div>
   </section>
@@ -699,6 +752,47 @@
       <p class="note" style="margin-top:18px">Fokus sekarang: menyelesaikan skripsi deteksi kerusakan jalan. Target berikutnya: Software / Cloud / ML Engineer.</p>
     </div>
   </section>
+
+  <!-- CATALOG INDEX -->
+  <section id="indeks">
+    <div class="sec-head reveal">
+      <span class="sec-num">INDEKS / JALAN PINTAS</span>
+      <h2>Sudah tahu mau <span class="hl">main apa?</span></h2>
+    </div>
+    <p class="sec-desc reveal" style="margin-bottom:26px">Indeks katalog 01–05 buat yang mau langsung lompat tanpa scroll panjang. Tinggal pilih nomornya.</p>
+    <nav class="catalog-index reveal" aria-label="Indeks katalog project 01 sampai 05">
+      <a class="index-tile" href="#yolo">
+        <span class="tile-no">01</span>
+        <h3>Deteksi Kerusakan Jalan</h3>
+        <span class="tile-cat">DEEP LEARNING · YOLOv11s</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="#game">
+        <span class="tile-no">02</span>
+        <h3>Neon Lane</h3>
+        <span class="tile-cat">GAME 3D · THREE.JS</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="#peta">
+        <span class="tile-no">03</span>
+        <h3>Peta 3D Semarang</h3>
+        <span class="tile-cat">PETA INTERAKTIF</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="#belajar">
+        <span class="tile-no">04</span>
+        <h3>Kuis Ngakak &amp; Umum</h3>
+        <span class="tile-cat">KUIS SERU · TIMER FOKUS</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="#lab">
+        <span class="tile-no">05</span>
+        <h3>Lab Kecil</h3>
+        <span class="tile-cat">SYNTH · PALET WARNA</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+    </nav>
+  </section>
 </main>
 
 <footer id="kontak">
@@ -708,7 +802,7 @@
     <p style="max-width:34rem;line-height:1.65;opacity:.85;margin:0 0 26px">Project web, eksperimen AI, atau game kecil yang seru — aku selalu penasaran buat nyoba. Portofolio ini sendiri adalah buktinya: satu halaman statis, tanpa server, semua interaksinya jalan di browser kamu.</p>
     <div class="cta-row">
       <a class="btn" href="https://github.com/galangprabayar/Porifera-new" target="_blank" rel="noopener noreferrer">GitHub — Porifera-new ↗</a>
-      <a class="btn" href="#project" style="background:transparent;color:var(--bg);border-color:var(--bg)">Lihat project lagi ↑</a>
+      <a class="btn" href="#project" style="background:transparent;color:var(--bg);border-color:var(--bg)">Lihat katalog lagi ↑</a>
     </div>
     <div class="foot-row">
       <span>© 2026 ADEN — dibuat dengan kopi &amp; rasa penasaran</span>
@@ -748,7 +842,7 @@ function tickClock(){
 tickClock();setInterval(tickClock,1000);
 
 /* marquee content */
-var words=["DEEP LEARNING","GAME 3D","PETA INTERAKTIF","WEB BELAJAR","YOLOv11s","THREE.JS","SEMARANG"];
+var words=["KATALOG PROJECT","MAIN SEKARANG","DEEP LEARNING","GAME 3D","PETA INTERAKTIF","KUIS NGAKAK","YOLOv11s","SEMARANG"];
 var half=words.map(function(w){return "<span>"+w+"</span><span class='star'>✦</span>"}).join("");
 $("#marqueeTrack").innerHTML=half+half;
 
