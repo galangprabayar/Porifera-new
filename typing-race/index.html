@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio interaktif Aden — sembilan project yang bisa dimainkan langsung: Vision Cam, Neon Lane, kuis, pathfinding, gesture cam, road damage lab, sorting, typing race, dan mini piano." />
+<link rel="icon" href="data:," />
+<title>Typing Race Receh — Aden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../">ADEN<sup>®</sup></a>
+    <nav aria-label="Navigasi utama">
+      <a href="../#project">Katalog</a>
+      <a href="../vision-cam/">Vision Cam</a>
+      <a href="../neon-lane/">Game 3D</a>
+      <a href="../kuis-ngakak/">Kuis</a>
+      <a href="../pathfinding/">Path</a>
+      <a href="../gesture-cam/">Gesture</a>
+      <a href="../road-damage-lab/">Road Lab</a>
+      <a href="../sorting-visualizer/">Sorting</a>
+      <a href="../typing-race/">Typing</a>
+      <a href="../mini-piano/">Piano</a>
+      <a href="../#kontak">Kontak</a>
+    </nav>
+    <span class="clock" id="clock" title="Waktu Semarang">--:--:-- WIB</span>
+    <button id="themeBtn" type="button" aria-label="Ganti tema gelap terang">☾ Gelap</button>
+  </div>
+</header>
+
+<div class="view active" id="view-typing-race">
+  <main class="wrap page">
+    <div class="backbar">
+      <a class="back-btn" href="../">← Balik ke katalog</a>
+      <span class="sec-num">08 / BALAPAN NGETIK</span>
+    </div>
+    <div class="sec-head">
+      <h2>Typing Race Receh, <span class="hl">gas jarimu.</span></h2>
+    </div>
+    <p class="sec-desc" style="margin-bottom:26px">Ketik kalimat lucunya secepat dan seakurat mungkin sebelum timer habis. Kamu balapan melawan <b>BimBot</b> yang larinya stabil di sekitar 28 WPM. Jangan sampai kalah sama bot receh.</p>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+        <span class="title">typing-race-receh — lawan BimBot</span>
+        <span class="live" id="typeLive">● SIAP</span>
+      </div>
+      <div class="split">
+        <div class="type-stage">
+          <div class="race-lane">
+            <div class="race-head"><span>🏃 KAMU</span><span id="typeYouPct">0%</span></div>
+            <div class="race-track"><div class="race-fill" id="typeYouBar"></div><span class="race-flag">🏁</span></div>
+          </div>
+          <div class="race-lane">
+            <div class="race-head"><span>🤖 BIMBOT · ±28 WPM</span><span id="typeBotPct">0%</span></div>
+            <div class="race-track"><div class="race-fill ghost" id="typeBotBar"></div><span class="race-flag">🏁</span></div>
+          </div>
+          <p class="type-sentence" id="typeSentence" aria-label="Kalimat yang harus diketik"></p>
+          <label class="note" for="typeInput" style="display:block;margin-bottom:9px">KETIK DI SINI — timer mulai saat ketikan pertamamu</label>
+          <input class="type-input" id="typeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Mulai ketik kalimat di atas…" aria-label="Kotak ketikan Typing Race" />
+          <div class="type-result hidden" id="typeResult" aria-live="polite"></div>
+        </div>
+        <div class="side">
+          <h3>Atur balapan</h3>
+          <div class="tool-row" role="group" aria-label="Durasi Typing Race">
+            <button class="tool-btn" type="button" data-type-seconds="15">15 detik</button>
+            <button class="tool-btn active" type="button" data-type-seconds="30">30 detik</button>
+            <button class="tool-btn" type="button" data-type-seconds="60">60 detik</button>
+          </div>
+          <div class="stat-grid">
+            <div class="mini-stat"><b id="typeTimeStat">30.0</b><span>detik tersisa</span></div>
+            <div class="mini-stat"><b id="typeWpmStat">0</b><span>WPM kamu</span></div>
+            <div class="mini-stat"><b id="typeAccStat">100%</b><span>akurasi</span></div>
+            <div class="mini-stat"><b id="typeCorrectStat">0</b><span>karakter benar</span></div>
+          </div>
+          <p class="status-line" id="typeStatus" aria-live="polite">Siap di garis start. Ketik huruf pertamamu untuk mulai.</p>
+          <div class="tool-row" style="margin-top:20px">
+            <button class="btn orange" id="typeRestartBtn" type="button" style="padding:11px 22px">↺ Main lagi</button>
+            <button class="tool-btn" id="typeNewBtn" type="button">🎲 Kalimat baru</button>
+          </div>
+          <p class="note" style="margin-top:18px">WPM dihitung dari karakter benar dibagi lima, sesuai standar tes mengetik. Salah ketik tetap bisa diperbaiki pakai backspace, tapi akurasinya mengingat riwayat ketikanmu.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/typing-race.js"></script>
+</body>
+</html>

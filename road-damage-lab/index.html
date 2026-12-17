@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio interaktif Aden — sembilan project yang bisa dimainkan langsung: Vision Cam, Neon Lane, kuis, pathfinding, gesture cam, road damage lab, sorting, typing race, dan mini piano." />
+<link rel="icon" href="data:," />
+<title>Road Damage Lab — Aden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../">ADEN<sup>®</sup></a>
+    <nav aria-label="Navigasi utama">
+      <a href="../#project">Katalog</a>
+      <a href="../vision-cam/">Vision Cam</a>
+      <a href="../neon-lane/">Game 3D</a>
+      <a href="../kuis-ngakak/">Kuis</a>
+      <a href="../pathfinding/">Path</a>
+      <a href="../gesture-cam/">Gesture</a>
+      <a href="../road-damage-lab/">Road Lab</a>
+      <a href="../sorting-visualizer/">Sorting</a>
+      <a href="../typing-race/">Typing</a>
+      <a href="../mini-piano/">Piano</a>
+      <a href="../#kontak">Kontak</a>
+    </nav>
+    <span class="clock" id="clock" title="Waktu Semarang">--:--:-- WIB</span>
+    <button id="themeBtn" type="button" aria-label="Ganti tema gelap terang">☾ Gelap</button>
+  </div>
+</header>
+
+<div class="view active" id="view-road-damage-lab">
+  <main class="wrap page">
+    <div class="backbar">
+      <a class="back-btn" href="../">← Balik ke katalog</a>
+      <span class="sec-num">06 / YOLO LAB</span>
+    </div>
+    <div class="sec-head">
+      <h2>Road Damage Lab, <span class="hl lime">intip skripsiku.</span></h2>
+    </div>
+    <p class="sec-desc" style="margin-bottom:26px">Ini rasa dari riset skripsiku: deteksi kerusakan jalan <b>D00, D10, D20, dan D40</b> pada dataset RDD2022. Coba contoh bawaannya atau unggah foto jalanmu, geser <b>confidence</b>, lalu ganti <b>loss function</b> untuk melihat kotak simulasinya berubah.</p>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+        <span class="title">road-damage-lab — simulasi visual</span>
+        <span class="live">● SIMULASI, BUKAN MODEL ASLI</span>
+      </div>
+      <div class="split">
+        <div>
+          <div class="roadlab-stage" id="roadStage">
+            <svg class="roadlab-example" id="roadExample" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Contoh ilustrasi jalan dengan retak dan lubang">
+              <rect width="960" height="210" fill="#8fd3ee"/>
+              <circle cx="830" cy="82" r="46" fill="#ffc700" stroke="#16150f" stroke-width="5"/>
+              <path d="M0 210 L960 210 L960 600 L0 600 Z" fill="#6f9a52"/>
+              <path d="M330 210 L630 210 L940 600 L20 600 Z" fill="#3a3a35"/>
+              <path d="M480 222 L480 600" stroke="#ffd23d" stroke-width="12" stroke-dasharray="42 34"/>
+              <path d="M330 210 L20 600 M630 210 L940 600" stroke="#f2eee1" stroke-width="10"/>
+              <path d="M300 470 l42 -18 l30 26 l52 -8 l34 30" fill="none" stroke="#101010" stroke-width="9" stroke-linecap="round"/>
+              <path d="M612 356 l58 12 l-20 34 l64 18" fill="none" stroke="#101010" stroke-width="8" stroke-linecap="round"/>
+              <path d="M250 318 q70 -22 132 0 M262 338 q58 -16 108 0 M282 300 q44 -14 84 0" fill="none" stroke="#101010" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="650" cy="492" rx="104" ry="48" fill="#151512" stroke="#5b5b52" stroke-width="10"/>
+              <ellipse cx="650" cy="492" rx="66" ry="28" fill="#050505"/>
+              <path d="M418 258 l86 10" stroke="#101010" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <img class="photo" id="roadPhoto" alt="Foto jalan yang kamu unggah untuk simulasi deteksi" />
+            <div id="roadBoxes"></div>
+            <div class="scanline" id="roadScan"></div>
+            <span class="sim-badge">SIMULASI VISUAL</span>
+            <span class="vision-status" id="roadStatus"><i></i>CONTOH BAWAAN</span>
+          </div>
+          <div class="controls">
+            <button class="btn orange" id="roadScanBtn" type="button" style="padding:11px 22px">▶ Pindai ulang</button>
+            <label class="upload-label" for="roadPhotoInput">⬆ Unggah foto jalan</label>
+            <input type="file" id="roadPhotoInput" accept="image/*" class="hidden" />
+            <button class="tool-btn" id="roadExampleBtn" type="button">Pakai contoh bawaan</button>
+            <label class="slider-box">confidence ≥ <span id="roadConfVal">0.50</span>
+              <input type="range" id="roadConf" min="25" max="95" value="50" aria-label="Ambang confidence simulasi" />
+            </label>
+          </div>
+        </div>
+        <div class="side">
+          <h3>Loss function</h3>
+          <div class="loss-row" role="group" aria-label="Pilihan loss function simulasi">
+            <button class="loss-btn active" type="button" data-road-loss="baseline">Baseline</button>
+            <button class="loss-btn" type="button" data-road-loss="inner">Inner-IoU</button>
+            <button class="loss-btn" type="button" data-road-loss="nwd">NWD Loss</button>
+            <button class="loss-btn" type="button" data-road-loss="piou">PIoU Loss</button>
+          </div>
+          <p id="roadLossDesc" style="margin-top:14px">Baseline adalah skenario pembanding dengan loss bawaan arsitektur. Di lab ini, profil kotaknya dibuat sebagai ilustrasi.</p>
+          <div class="stat-grid">
+            <div class="mini-stat"><b id="roadShownStat">—</b><span>kotak tampil</span></div>
+            <div class="mini-stat"><b id="roadAvgStat">—</b><span>rata-rata conf. simulasi</span></div>
+          </div>
+          <h3 style="font-size:1.3rem">Hasil simulasi</h3>
+          <div class="detect-list" id="roadList" aria-live="polite"></div>
+          <p class="status-line" id="roadDetail" style="margin-top:14px">Klik kotak atau chip untuk melihat kelas kerusakannya.</p>
+          <div class="tags"><span>RDD2022</span><span>YOLOv11s</span><span>D00</span><span>D10</span><span>D20</span><span>D40</span></div>
+          <p class="note"><strong>Jujur-jujuran:</strong> halaman ini adalah <strong>simulasi visual</strong> untuk menunjukkan ide antarmuka dan kelas kerusakan. Kotak, confidence, dan perubahan antar-loss di sini <strong>bukan keluaran model YOLO skripsiku</strong> dan <strong>bukan metrik hasil eksperimen asli</strong>. Foto yang kamu unggah hanya ditampilkan lokal di browser.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/road-damage-lab.js"></script>
+</body>
+</html>

@@ -4,13 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Portofolio interaktif Aden — Vision Cam deteksi objek real-time, game 3D Neon Lane, kuis ngakak, Virtual Pet Bim, dan mini piano yang bisa dimainkan langsung." />
+<meta name="description" content="Portofolio interaktif Aden — sembilan project yang bisa dimainkan langsung: Vision Cam, Neon Lane, kuis, pathfinding, gesture cam, road damage lab, sorting, typing race, dan mini piano." />
 <link rel="icon" href="data:," />
 <title>Mini Piano — Aden</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<script src="../assets/js/theme-init.js"></script>
+<script>
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
 <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
@@ -25,7 +30,11 @@
       <a href="../vision-cam/">Vision Cam</a>
       <a href="../neon-lane/">Game 3D</a>
       <a href="../kuis-ngakak/">Kuis</a>
-      <a href="../virtual-pet-bim/">Pet Bim</a>
+      <a href="../pathfinding/">Path</a>
+      <a href="../gesture-cam/">Gesture</a>
+      <a href="../road-damage-lab/">Road Lab</a>
+      <a href="../sorting-visualizer/">Sorting</a>
+      <a href="../typing-race/">Typing</a>
       <a href="../mini-piano/">Piano</a>
       <a href="../#kontak">Kontak</a>
     </nav>
@@ -38,7 +47,7 @@
   <main class="wrap page">
     <div class="backbar">
       <a class="back-btn" href="../">← Balik ke katalog</a>
-      <span class="sec-num">05 / MINI PIANO</span>
+      <span class="sec-num">09 / MINI PIANO</span>
     </div>
     <div class="sec-head">
       <h2>Mini Piano, <span class="hl yellow">tutsnya lengkap.</span></h2>

@@ -4,13 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Portofolio interaktif Aden — Vision Cam deteksi objek real-time, game 3D Neon Lane, kuis ngakak, Virtual Pet Bim, dan mini piano yang bisa dimainkan langsung." />
+<meta name="description" content="Portofolio interaktif Aden — sembilan project yang bisa dimainkan langsung: Vision Cam, Neon Lane, kuis, pathfinding, gesture cam, road damage lab, sorting, typing race, dan mini piano." />
 <link rel="icon" href="data:," />
 <title>Aden — Portofolio Interaktif</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<script src="assets/js/theme-init.js"></script>
+<script>
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -25,7 +30,11 @@
       <a href="vision-cam/">Vision Cam</a>
       <a href="neon-lane/">Game 3D</a>
       <a href="kuis-ngakak/">Kuis</a>
-      <a href="virtual-pet-bim/">Pet Bim</a>
+      <a href="pathfinding/">Path</a>
+      <a href="gesture-cam/">Gesture</a>
+      <a href="road-damage-lab/">Road Lab</a>
+      <a href="sorting-visualizer/">Sorting</a>
+      <a href="typing-race/">Typing</a>
       <a href="mini-piano/">Piano</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -63,17 +72,17 @@
         </div>
       </div>
       <div class="sticker s1" data-drag>YOLOv11s</div>
-      <div class="sticker s2" data-drag>game 3D di dalam!</div>
+      <div class="sticker s2" data-drag>9 project di dalam!</div>
       <div class="sticker s3" data-drag>stiker ini bisa digeser ↕</div>
     </div>
   </div>
 
   <!-- CATALOG STATS -->
   <nav class="catalog-strip" aria-label="Statistik katalog project">
-    <a class="catalog-stat" href="#project"><b>05</b><span>project bisa<br/>dimainkan <i>↗</i></span></a>
-    <a class="catalog-stat" href="vision-cam/"><b>01</b><span>vision cam<br/>real-time <i>↗</i></span></a>
-    <a class="catalog-stat" href="neon-lane/"><b>01</b><span>game 3D<br/>Neon Lane <i>↗</i></span></a>
-    <a class="catalog-stat" href="mini-piano/"><b>01</b><span>mini piano<br/>tuts lengkap <i>↗</i></span></a>
+    <a class="catalog-stat" href="#project"><b>09</b><span>project bisa<br/>dimainkan <i>↗</i></span></a>
+    <a class="catalog-stat" href="vision-cam/"><b>03</b><span>AI &amp; vision<br/>real-time <i>↗</i></span></a>
+    <a class="catalog-stat" href="pathfinding/"><b>02</b><span>algoritma<br/>visual <i>↗</i></span></a>
+    <a class="catalog-stat" href="neon-lane/"><b>03</b><span>game &amp; seru<br/>gas main <i>↗</i></span></a>
   </nav>
 </main>
 
@@ -88,13 +97,13 @@
       <span class="sec-num">01 / KATALOG</span>
       <h2>Katalog project yang bisa <span class="hl">dimainkan</span></h2>
     </div>
-    <p class="sec-desc reveal" style="margin-bottom:26px">Etalase isinya lima project — campuran riset asli dan eksperimen seru. Intip <b>spoiler kecilnya</b> dulu di tiap kartu, terus tekan <b>Main sekarang</b> buat dibawa ke halaman khususnya sendiri biar mainnya lega.</p>
+    <p class="sec-desc reveal" style="margin-bottom:26px">Etalase isinya sembilan project — campuran riset asli, algoritma visual, dan eksperimen seru. Intip <b>spoiler kecilnya</b> dulu di tiap kartu, terus tekan <b>Main sekarang</b> buat dibawa ke halaman khususnya sendiri biar mainnya lega.</p>
     <div class="filters reveal" role="group" aria-label="Filter project">
       <button class="chip active" type="button" data-filter="all">Semua</button>
-      <button class="chip" type="button" data-filter="ai">AI / Deep Learning</button>
-      <button class="chip" type="button" data-filter="game">Game &amp; 3D</button>
-      <button class="chip" type="button" data-filter="web">Web</button>
-      <button class="chip" type="button" data-filter="lab">Musik &amp; Seru</button>
+      <button class="chip" type="button" data-filter="ai">AI &amp; Vision</button>
+      <button class="chip" type="button" data-filter="game">Game &amp; Seru</button>
+      <button class="chip" type="button" data-filter="algo">Algoritma</button>
+      <button class="chip" type="button" data-filter="lab">Musik</button>
     </div>
     <div class="index-list reveal" id="indexList">
       <a class="index-row" href="vision-cam/" data-cat="ai">
@@ -130,7 +139,7 @@
         </span>
         <span class="row-cta"><span class="tag game">GAME 3D</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
-      <a class="index-row" href="kuis-ngakak/" data-cat="web">
+      <a class="index-row" href="kuis-ngakak/" data-cat="game">
         <span class="no">/03</span>
         <span><h3>Kuis Ngakak &amp; Umum</h3><p>Tebak-tebakan ala Cak Lontong + pengetahuan umum buat semua orang. Plus timer fokus.</p></span>
         <span class="preview pv-kuis" aria-hidden="true">
@@ -144,39 +153,88 @@
           </span>
           <span class="pv-peek">jawabannya <b>ngawur</b> →</span>
         </span>
-        <span class="row-cta"><span class="tag web">KUIS SERU</span><span class="play-btn">▶ Main sekarang</span></span>
+        <span class="row-cta"><span class="tag game">KUIS SERU</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
-      <a class="index-row" href="virtual-pet-bim/" data-cat="game">
+      <a class="index-row" href="pathfinding/" data-cat="algo">
         <span class="no">/04</span>
-        <span><h3>Virtual Pet Bim</h3><p>Maskot kecil yang bisa dikasih makan, diajak main, dielus, dan disuruh tidur siang.</p></span>
-        <span class="preview pv-pet" aria-hidden="true">
+        <span><h3>Pathfinding Visualizer</h3><p>Gambar tembok dan lumpur di grid, lalu tonton A*, BFS, dan Dijkstra berlomba mencari jalan keluar.</p></span>
+        <span class="preview pv-path" aria-hidden="true">
           <span class="pv-scene">
-            <span class="pv-pet-sun"></span>
-            <svg class="pv-pet-face" viewBox="0 0 200 200" aria-hidden="true">
-              <ellipse cx="100" cy="168" rx="52" ry="32" fill="#2438ff" stroke="#16150f" stroke-width="5"/>
-              <path d="M66 156 q34 18 68 0 l-4 26 q-30 12 -60 0z" fill="#ffc700" stroke="#16150f" stroke-width="4"/>
-              <circle cx="100" cy="86" r="60" fill="#ffd9b3" stroke="#16150f" stroke-width="5"/>
-              <path d="M42 80 q-4 -52 58 -56 q62 4 58 56 q-9 -28 -28 -33 q4 10 1 16 q-15 -19 -36 -18 q-33 1 -42 22 q-6 9 -11 13z" fill="#2b2118" stroke="#16150f" stroke-width="4"/>
-              <ellipse cx="64" cy="112" rx="11" ry="7" fill="#ff9ec4"/>
-              <ellipse cx="136" cy="112" rx="11" ry="7" fill="#ff9ec4"/>
-              <g class="eye"><circle cx="76" cy="94" r="6" fill="#16150f"/><circle cx="78" cy="91" r="2" fill="#fff"/></g>
-              <g class="eye"><circle cx="124" cy="94" r="6" fill="#16150f"/><circle cx="126" cy="91" r="2" fill="#fff"/></g>
-              <g fill="none" stroke="#16150f" stroke-width="5">
-                <rect x="56" y="78" width="40" height="32" rx="11"/>
-                <rect x="104" y="78" width="40" height="32" rx="11"/>
-                <path d="M96 88 q4 -5 8 0"/>
-              </g>
-              <path d="M84 122 q16 14 32 0" fill="none" stroke="#16150f" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-            <span class="pv-heart" style="left:22%;top:38%">♥</span>
-            <span class="pv-heart h2" style="right:20%;top:30%">♥</span>
+            <span class="pv-wall" style="left:38%;top:0;width:9%;height:52%"></span>
+            <span class="pv-wall" style="left:62%;bottom:0;width:9%;height:46%"></span>
+            <span class="pv-wall" style="left:16%;top:62%;width:30%;height:11%"></span>
+            <svg class="pv-path-svg" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true"><polyline points="24,122 82,122 82,92 112,92 112,34 154,34 154,104 214,104"/></svg>
+            <span class="pv-dot start" style="left:10%;top:81%">S</span>
+            <span class="pv-dot goal" style="left:89%;top:69%">G</span>
           </span>
-          <span class="pv-peek">Bim lagi <b>nunggu dielus</b> →</span>
+          <span class="pv-peek">jalannya <b>ketemu nggak?</b> →</span>
         </span>
-        <span class="row-cta"><span class="tag game">VIRTUAL PET</span><span class="play-btn">▶ Main sekarang</span></span>
+        <span class="row-cta"><span class="tag algo">ALGORITMA</span><span class="play-btn">▶ Main sekarang</span></span>
+      </a>
+      <a class="index-row" href="gesture-cam/" data-cat="ai">
+        <span class="no">/05</span>
+        <span><h3>Gesture Cam</h3><p>Gambar di udara pakai jari telunjukmu. Kamera membaca gerakan tangan dan mengubahnya jadi coretan warna.</p></span>
+        <span class="preview pv-gesture" aria-hidden="true">
+          <span class="pv-scene">
+            <svg class="pv-gesture-svg" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
+              <path class="trail2" d="M28 116 C70 40,112 132,150 62 S206 34,218 58"/>
+              <path class="trail" d="M24 104 C64 28,108 122,146 52 S202 24,216 48"/>
+            </svg>
+            <span class="pv-finger"></span>
+            <span class="pv-rec"><i></i>TANGAN TERLACAK</span>
+            <span class="pv-corner tl"></span><span class="pv-corner br"></span>
+          </span>
+          <span class="pv-peek">jarimu jadi <b>kuas</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag ai">HAND TRACKING</span><span class="play-btn">▶ Main sekarang</span></span>
+      </a>
+      <a class="index-row" href="road-damage-lab/" data-cat="ai">
+        <span class="no">/06</span>
+        <span><h3>Road Damage Lab</h3><p>Lab simulasi deteksi kerusakan jalan D00–D40. Geser confidence, ganti loss function, lihat kotaknya berubah.</p></span>
+        <span class="preview pv-roadlab" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-asphalt"></span>
+            <span class="pv-crack" style="left:34%;bottom:24%;font-size:2rem">⌇⌇</span>
+            <span class="pv-pothole" style="right:24%;bottom:16%;width:52px;height:30px"></span>
+            <span class="pv-detbox" style="left:28%;bottom:18%;width:24%;height:34%"><small>D00 0.88</small></span>
+            <span class="pv-detbox orange" style="right:17%;bottom:11%;width:30%;height:32%"><small>D40 0.91</small></span>
+            <span class="pv-scan"></span>
+          </span>
+          <span class="pv-peek">lubangnya <b>ketahuan</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag ai">YOLO LAB · SIMULASI</span><span class="play-btn">▶ Main sekarang</span></span>
+      </a>
+      <a class="index-row" href="sorting-visualizer/" data-cat="algo">
+        <span class="no">/07</span>
+        <span><h3>Sorting Visualizer</h3><p>Balok angka diacak lalu diurutkan bubble, selection, insertion, atau quick sort — lengkap dengan bunyi.</p></span>
+        <span class="preview pv-sort" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-sort-arrow">ACAK → URUT ↑</span>
+            <span class="pv-bars">
+              <i style="height:72%"></i><i class="hot" style="height:34%"></i><i style="height:88%"></i><i style="height:48%"></i><i class="done" style="height:62%"></i><i style="height:26%"></i>
+            </span>
+          </span>
+          <span class="pv-peek">hover, baloknya <b>rapi</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag algo">ALGORITMA</span><span class="play-btn">▶ Main sekarang</span></span>
+      </a>
+      <a class="index-row" href="typing-race/" data-cat="game">
+        <span class="no">/08</span>
+        <span><h3>Typing Race Receh</h3><p>Balapan ngetik kalimat lucu melawan timer dan BimBot. Seberapa cepat jarimu, seberapa akurat ketikanmu?</p></span>
+        <span class="preview pv-type" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-type-card">
+              <b><span class="ok">kucing tetangga</span> <span class="bad">naik</span> genteng<span class="pv-caret"></span></b>
+              <span class="pv-type-track"><i></i></span>
+            </span>
+            <span class="pv-wpm">42 WPM ⚡</span>
+          </span>
+          <span class="pv-peek">jarimu <b>ngebut?</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag game">BALAPAN NGETIK</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
       <a class="index-row" href="mini-piano/" data-cat="lab">
-        <span class="no">/05</span>
+        <span class="no">/09</span>
         <span><h3>Mini Piano</h3><p>Tuts putih dan hitam lengkap dua oktaf lebih — klik, sentuh, atau main pakai keyboard.</p></span>
         <span class="preview pv-piano" aria-hidden="true">
           <span class="pv-scene">
@@ -222,8 +280,8 @@
       <span class="sec-num">INDEKS / JALAN PINTAS</span>
       <h2>Sudah tahu mau <span class="hl">main apa?</span></h2>
     </div>
-    <p class="sec-desc reveal" style="margin-bottom:26px">Indeks katalog 01–05 buat yang mau langsung lompat ke halaman project-nya. Tinggal pilih nomornya.</p>
-    <nav class="catalog-index reveal" aria-label="Indeks katalog project 01 sampai 05">
+    <p class="sec-desc reveal" style="margin-bottom:26px">Indeks katalog 01–09 buat yang mau langsung lompat ke halaman project-nya. Tinggal pilih nomornya.</p>
+    <nav class="catalog-index reveal" aria-label="Indeks katalog project 01 sampai 09">
       <a class="index-tile" href="vision-cam/">
         <span class="tile-no">01</span>
         <span class="tile-preview" aria-hidden="true"></span>
@@ -245,16 +303,44 @@
         <span class="tile-cat">KUIS SERU · TIMER FOKUS</span>
         <span class="tile-go">Main sekarang →</span>
       </a>
-      <a class="index-tile" href="virtual-pet-bim/">
+      <a class="index-tile" href="pathfinding/">
         <span class="tile-no">04</span>
-        <span class="tile-preview" aria-hidden="true"></span>
-        <h3>Virtual Pet Bim</h3>
-        <span class="tile-cat">MASKOT HIDUP</span>
+        <span class="tile-preview tp-path" aria-hidden="true"></span>
+        <h3>Pathfinding Visualizer</h3>
+        <span class="tile-cat">A* · BFS · DIJKSTRA</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="gesture-cam/">
+        <span class="tile-no">05</span>
+        <span class="tile-preview tp-gesture" aria-hidden="true"></span>
+        <h3>Gesture Cam</h3>
+        <span class="tile-cat">GAMBAR PAKAI JARI</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="road-damage-lab/">
+        <span class="tile-no">06</span>
+        <span class="tile-preview tp-road" aria-hidden="true"></span>
+        <h3>Road Damage Lab</h3>
+        <span class="tile-cat">D00–D40 · SIMULASI</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="sorting-visualizer/">
+        <span class="tile-no">07</span>
+        <span class="tile-preview tp-sort" aria-hidden="true"></span>
+        <h3>Sorting Visualizer</h3>
+        <span class="tile-cat">EMPAT ALGORITMA URUT</span>
+        <span class="tile-go">Main sekarang →</span>
+      </a>
+      <a class="index-tile" href="typing-race/">
+        <span class="tile-no">08</span>
+        <span class="tile-preview tp-type" aria-hidden="true"></span>
+        <h3>Typing Race Receh</h3>
+        <span class="tile-cat">WPM · AKURASI · TIMER</span>
         <span class="tile-go">Main sekarang →</span>
       </a>
       <a class="index-tile" href="mini-piano/">
-        <span class="tile-no">05</span>
-        <span class="tile-preview" aria-hidden="true"></span>
+        <span class="tile-no">09</span>
+        <span class="tile-preview tp-piano" aria-hidden="true"></span>
         <h3>Mini Piano</h3>
         <span class="tile-cat">TUTS LENGKAP · WEB AUDIO</span>
         <span class="tile-go">Main sekarang →</span>
@@ -282,5 +368,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
+<script src="assets/js/etalase.js"></script>
 </body>
 </html>

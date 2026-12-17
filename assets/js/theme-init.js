@@ -1,4 +1,4 @@
-/* Dijalankan paling awal: tandai JS aktif dan pilih tema awal dari preferensi perangkat. */
+/* Dijalankan paling awal: tandai JS aktif dan pilih tema awal. */
 
 document.documentElement.classList.add('js');
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {

@@ -1,4 +1,4 @@
-/* Vision Cam: deteksi objek real-time dari kamera / unggahan foto (COCO-SSD, diproses lokal). */
+/* Vision Cam — logika halaman project ini. */
 
 /* ================= VISION CAM ================= */
 (function(){

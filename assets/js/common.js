@@ -1,6 +1,4 @@
-/* Interaksi umum semua halaman: toast, tema, jam WIB, kursor, reveal, stiker.
-   Bagian khusus katalog (marquee, kata berputar, filter, statement) otomatis
-   dilewati bila elemennya tidak ada di halaman project. */
+/* Interaksi umum semua halaman: toast, tema, jam WIB, kursor, reveal, stiker, filter katalog. */
 
 (function(){
 "use strict";
@@ -31,7 +29,7 @@ function tickClock(){
 tickClock();setInterval(tickClock,1000);
 
 /* marquee content */
-var words=["KATALOG PROJECT","MAIN SEKARANG","VISION CAM","GAME 3D","KUIS NGAKAK","VIRTUAL PET BIM","MINI PIANO","SEMARANG"];
+var words=["9 PROJECT","MAIN SEKARANG","VISION CAM","NEON LANE","KUIS NGAKAK","PATHFINDING","GESTURE CAM","ROAD DAMAGE LAB","SORTING","TYPING RACE","MINI PIANO","SEMARANG"];
 var half=words.map(function(w){return "<span>"+w+"</span><span class='star'>✦</span>"}).join("");
 var marqueeTrack=$("#marqueeTrack");if(marqueeTrack)marqueeTrack.innerHTML=half+half;
 

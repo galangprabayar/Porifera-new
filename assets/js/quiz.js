@@ -1,4 +1,4 @@
-/* Kuis Ngakak & Umum + timer fokus (halaman kuis-ngakak). */
+/* Kuis Ngakak & Umum + timer fokus. */
 
 (function(){
 "use strict";

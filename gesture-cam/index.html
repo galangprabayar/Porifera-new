@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio interaktif Aden — sembilan project yang bisa dimainkan langsung: Vision Cam, Neon Lane, kuis, pathfinding, gesture cam, road damage lab, sorting, typing race, dan mini piano." />
+<link rel="icon" href="data:," />
+<title>Gesture Cam — Aden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>
+  document.documentElement.classList.add('js');
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../">ADEN<sup>®</sup></a>
+    <nav aria-label="Navigasi utama">
+      <a href="../#project">Katalog</a>
+      <a href="../vision-cam/">Vision Cam</a>
+      <a href="../neon-lane/">Game 3D</a>
+      <a href="../kuis-ngakak/">Kuis</a>
+      <a href="../pathfinding/">Path</a>
+      <a href="../gesture-cam/">Gesture</a>
+      <a href="../road-damage-lab/">Road Lab</a>
+      <a href="../sorting-visualizer/">Sorting</a>
+      <a href="../typing-race/">Typing</a>
+      <a href="../mini-piano/">Piano</a>
+      <a href="../#kontak">Kontak</a>
+    </nav>
+    <span class="clock" id="clock" title="Waktu Semarang">--:--:-- WIB</span>
+    <button id="themeBtn" type="button" aria-label="Ganti tema gelap terang">☾ Gelap</button>
+  </div>
+</header>
+
+<div class="view active" id="view-gesture-cam">
+  <main class="wrap page">
+    <div class="backbar">
+      <a class="back-btn" href="../">← Balik ke katalog</a>
+      <span class="sec-num">05 / HAND TRACKING</span>
+    </div>
+    <div class="sec-head">
+      <h2>Gesture Cam, <span class="hl">gambar di udara.</span></h2>
+    </div>
+    <p class="sec-desc" style="margin-bottom:26px">Nyalakan kamera, angkat tanganmu, lalu <b>cubit jari telunjuk dan ibu jari</b> untuk mulai menggambar di udara. Lepaskan cubitan untuk berhenti. Semua gerakan tangan dilacak dan diproses <b>lokal di browsermu</b> — videonya tidak dikirim ke mana pun.</p>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+        <span class="title">gesture-cam — mediapipe hands</span>
+        <span class="live">● PROSES LOKAL DI BROWSER</span>
+      </div>
+      <div class="split">
+        <div>
+          <div class="gesture-stage" id="gestureStage">
+            <video id="gestureVideo" playsinline muted></video>
+            <canvas id="gestureDraw" aria-label="Kanvas coretan Gesture Cam"></canvas>
+            <canvas id="gestureHand" aria-hidden="true"></canvas>
+            <div class="gesture-empty" id="gestureEmpty">
+              <div>
+                <span class="hand-ico" aria-hidden="true">☝️</span>
+                <h3>Kamera belum nyala</h3>
+                <p>Tekan “Nyalakan kamera”, izinkan aksesnya, lalu gambar pakai cubitan jari. Nggak mau pakai kamera? Mode tanpa kamera tetap bisa corat-coret pakai mouse atau sentuhan.</p>
+              </div>
+            </div>
+            <span class="vision-status" id="gestureStatus"><i></i>SIAP</span>
+          </div>
+          <div class="controls">
+            <button class="btn primary" id="gestureStartBtn" type="button" style="padding:11px 22px">▶ Nyalakan kamera</button>
+            <button class="btn hidden" id="gestureStopBtn" type="button" style="padding:11px 22px">■ Matikan kamera</button>
+            <button class="tool-btn" id="gestureFallbackBtn" type="button">🖱 Mode tanpa kamera</button>
+            <button class="tool-btn" id="gestureClearBtn" type="button">🧹 Hapus coretan</button>
+            <button class="tool-btn" id="gestureSaveBtn" type="button">⬇ Unduh coretan</button>
+          </div>
+        </div>
+        <div class="side">
+          <h3>Kuas udara</h3>
+          <p>Pilih warna, atur ketebalan, lalu cubit untuk menggambar. Mode “selalu menggambar” membuat ujung telunjukmu jadi kuas terus-menerus.</p>
+          <div class="color-row" role="group" aria-label="Warna kuas Gesture Cam">
+            <button class="color-dot active" type="button" data-gesture-color="#ffc700" style="background:#ffc700" aria-label="Warna kuning"></button>
+            <button class="color-dot" type="button" data-gesture-color="#ff4a1c" style="background:#ff4a1c" aria-label="Warna oranye"></button>
+            <button class="color-dot" type="button" data-gesture-color="#a8d92e" style="background:#a8d92e" aria-label="Warna hijau lime"></button>
+            <button class="color-dot" type="button" data-gesture-color="#7fd4f7" style="background:#7fd4f7" aria-label="Warna biru muda"></button>
+            <button class="color-dot" type="button" data-gesture-color="#ff9ec4" style="background:#ff9ec4" aria-label="Warna pink"></button>
+            <button class="color-dot" type="button" data-gesture-color="#ffffff" style="background:#ffffff" aria-label="Warna putih"></button>
+          </div>
+          <div class="tool-row" style="margin-top:20px">
+            <label class="slider-box">tebal kuas
+              <input type="range" id="gestureBrush" min="3" max="26" value="9" aria-label="Ketebalan kuas Gesture Cam" />
+            </label>
+          </div>
+          <div class="tool-row" style="margin-top:18px" role="group" aria-label="Mode menggambar Gesture Cam">
+            <button class="tool-btn active" type="button" data-gesture-mode="pinch">🤏 Cubit untuk gambar</button>
+            <button class="tool-btn" type="button" data-gesture-mode="always">☝️ Selalu gambar</button>
+          </div>
+          <div class="steps">
+            <div><b>01</b><span><strong>Izin dulu</strong> — kamera hanya nyala setelah kamu mengizinkannya di browser.</span></div>
+            <div><b>02</b><span><strong>Diproses lokal</strong> — MediaPipe Hands membaca 21 titik tangan langsung di perangkatmu.</span></div>
+            <div><b>03</b><span><strong>Tanpa kamera tetap bisa</strong> — kalau izin ditolak, mode coretan mouse/sentuh otomatis ditawarkan.</span></div>
+          </div>
+          <div class="tags"><span>MediaPipe Hands</span><span>getUserMedia</span><span>Canvas</span><span>Real-time</span></div>
+          <p class="status-line" id="gestureHint" aria-live="polite">Siap. Nyalakan kamera atau masuk mode tanpa kamera.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/gesture-cam.js"></script>
+</body>
+</html>

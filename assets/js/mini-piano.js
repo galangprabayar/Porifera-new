@@ -1,4 +1,4 @@
-/* Mini Piano: tuts C4-C6, Web Audio, keyboard komputer, dan contoh melodi. */
+/* Mini Piano — logika halaman project ini. */
 
 /* ================= MINI PIANO ================= */
 (function(){

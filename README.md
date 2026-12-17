@@ -1,30 +1,32 @@
 # Porifera
 
-Web portofolio interaktif Aden. Katalog utama berisi lima project, dan setiap
-project punya folder serta halaman sendiri seperti katalog game browser.
+Web portofolio interaktif Aden. Katalog utama berisi sembilan project, dan
+setiap project punya folder serta halaman sendiri.
+
+## Project
+
+| Folder | Isi |
+| --- | --- |
+| `vision-cam/` | Deteksi objek real-time dari kamera / foto |
+| `neon-lane/` | Game runner 3D |
+| `kuis-ngakak/` | Kuis ngakak & umum + timer fokus |
+| `pathfinding/` | Visualizer A* / BFS / Dijkstra |
+| `gesture-cam/` | Menggambar di udara pakai gerakan tangan |
+| `road-damage-lab/` | Simulasi deteksi kerusakan jalan (bukan model skripsi) |
+| `sorting-visualizer/` | Visualizer algoritma sorting |
+| `typing-race/` | Balapan ngetik kalimat receh |
+| `mini-piano/` | Piano C4-C6 yang bisa dimainkan |
 
 ## Struktur file
 
 ```text
-index.html                         Katalog utama (etalase semua project)
-vision-cam/index.html              Halaman Vision Cam (deteksi objek real-time)
-neon-lane/index.html               Halaman game 3D Neon Lane
-kuis-ngakak/index.html             Halaman Kuis Ngakak & Umum + timer fokus
-virtual-pet-bim/index.html         Halaman Virtual Pet Bim
-mini-piano/index.html              Halaman Mini Piano C4-C6
-assets/
-  css/
-    style.css                      Semua gaya tampilan (dibagi per bagian dengan komentar)
-  js/
-    theme-init.js                  Tema awal, dijalankan paling pertama
-    common.js                      Interaksi umum: toast, tema, jam WIB, kursor, filter
-    vision-cam.js                  Logika Vision Cam
-    neon-lane.js                   Logika game Neon Lane (Three.js)
-    quiz.js                        Logika kuis dan timer fokus
-    virtual-pet-bim.js             Logika Virtual Pet Bim
-    mini-piano.js                  Logika Mini Piano
-    vendor/
-      three.min.js                 Library Three.js (jangan diedit manual)
+index.html                  Katalog utama (etalase, animasi GSAP + Motion + Lenis)
+<project>/index.html        Halaman tiap project
+assets/css/style.css        Semua gaya tampilan, dibagi per bagian dengan komentar
+assets/js/common.js         Interaksi umum: toast, tema, jam WIB, kursor, filter
+assets/js/etalase.js        Animasi etalase katalog
+assets/js/<project>.js      Logika tiap project (nama file mengikuti project-nya)
+assets/js/vendor/           Library pihak ketiga (jangan diedit manual)
 ```
 
 Mau edit satu project? Buka folder project-nya untuk struktur halamannya,
@@ -32,14 +34,11 @@ dan file JavaScript dengan nama yang sama di `assets/js/` untuk logikanya.
 
 ## Cara menjalankan
 
-Jalankan server lokal sederhana dari folder ini:
-
 ```bash
 python3 -m http.server 8000
 ```
 
-lalu buka `http://localhost:8000`. Membuka `index.html` langsung juga bisa,
-tetapi server lokal lebih mirip kondisi deploy.
+lalu buka `http://localhost:8000`.
 
-Vision Cam membutuhkan izin kamera dan koneksi internet untuk memuat model
-deteksi; video diproses lokal di browser dan tidak dikirim ke server.
+Vision Cam dan Gesture Cam membutuhkan izin kamera dan koneksi internet
+untuk memuat modelnya; video diproses lokal di browser.
