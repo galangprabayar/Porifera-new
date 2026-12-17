@@ -179,26 +179,116 @@
   .chip:hover{transform:translateY(-2px) rotate(-1deg)}
   .chip.active{background:var(--ink);color:var(--bg)}
   .index-list{border-top:2.5px solid var(--line)}
-  .index-row{display:grid;grid-template-columns:64px 1fr auto auto;grid-template-areas:"no main tag play";gap:18px;align-items:center;padding:24px 14px;border-bottom:2.5px solid var(--line);text-decoration:none;transition:background .18s,padding-left .18s;position:relative}
-  .index-row:hover{background:var(--paper);padding-left:28px}
+  .index-row{display:grid;grid-template-columns:56px minmax(0,1fr) 238px auto;grid-template-areas:"no main preview cta";gap:20px;align-items:center;padding:22px 14px;border-bottom:2.5px solid var(--line);text-decoration:none;transition:background .18s,padding-left .18s;position:relative}
+  .index-row:hover{background:var(--paper);padding-left:24px}
   .index-row .no{grid-area:no;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem}
   .index-row>:nth-child(2){grid-area:main;min-width:0}
   .index-row h3{margin:0;font-size:clamp(1.45rem,3.6vw,2.4rem);letter-spacing:-.02em;line-height:1.02}
-  .index-row p{margin:5px 0 0;color:var(--muted);font-size:.98rem}
-  .index-row .tag{grid-area:tag;font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:2px solid var(--line);padding:5px 11px;border-radius:999px;white-space:nowrap}
-  .play-btn{grid-area:play;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:11px 19px;font-weight:800;font-size:.96rem;box-shadow:4px 4px 0 var(--shadow);white-space:nowrap;transition:transform .16s,background .16s,color .16s,box-shadow .16s}
+  .index-row p{margin:5px 0 0;color:var(--muted);font-size:.98rem;line-height:1.5}
+  .row-cta{grid-area:cta;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .index-row .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:2px solid var(--line);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:11px 19px;font-weight:800;font-size:.96rem;box-shadow:4px 4px 0 var(--shadow);white-space:nowrap;transition:transform .16s,background .16s,color .16s,box-shadow .16s}
   .index-row:hover .play-btn{transform:translate(-2px,-2px) rotate(-1.5deg);background:var(--yellow);color:#16150f;box-shadow:6px 6px 0 var(--shadow)}
   .index-row:active .play-btn{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
   .tag.ai{background:var(--lime);color:#16150f}.tag.game{background:var(--yellow);color:#16150f}
   .tag.web{background:var(--pink);color:#16150f}.tag.lab{background:var(--blue);color:#fff}
   [data-theme="dark"] .tag.lab{color:#10101c}
   .index-row.hide{display:none}
-  @media(max-width:860px){.index-row{grid-template-columns:48px 1fr auto;grid-template-areas:"no main play"}.index-row .tag{display:none}}
-  @media(max-width:640px){
-    .index-row{grid-template-columns:38px 1fr;grid-template-areas:"no main" ". play";gap:14px;padding:20px 10px}
-    .index-row:hover{padding-left:16px}
-    .play-btn{justify-self:start;padding:9px 17px;font-size:.92rem}
+  @media(max-width:980px){
+    .index-row{grid-template-columns:46px minmax(0,1fr) 196px;grid-template-areas:"no main preview" ". cta preview";row-gap:14px}
+    .row-cta{flex-direction:row;align-items:center}
   }
+  @media(max-width:640px){
+    .index-row{grid-template-columns:38px minmax(0,1fr);grid-template-areas:"no main" "preview preview" ". cta";gap:14px;padding:20px 10px}
+    .index-row:hover{padding-left:14px}
+    .row-cta{flex-direction:row;align-items:center;flex-wrap:wrap}
+    .play-btn{padding:9px 17px;font-size:.92rem}
+  }
+
+  /* ===== preview spoiler di etalase ===== */
+  .preview{grid-area:preview;position:relative;display:block;height:150px;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);transform:rotate(-.8deg);transition:transform .25s cubic-bezier(.34,1.5,.64,1),box-shadow .25s;background:var(--paper)}
+  .index-row:nth-child(even) .preview{transform:rotate(.9deg)}
+  .index-row:hover .preview,.index-row:focus-visible .preview{transform:rotate(0deg) translateY(-4px) scale(1.03);box-shadow:8px 9px 0 var(--shadow)}
+  .pv-scene{position:absolute;inset:0;display:block;overflow:hidden;transition:transform .35s ease}
+  .index-row:hover .pv-scene{transform:scale(1.05)}
+  .pv-spoiler{position:absolute;top:9px;right:-30px;z-index:8;background:var(--yellow);color:#16150f;border:2px solid #16150f;font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;letter-spacing:.04em;padding:4px 34px;transform:rotate(9deg);transition:transform .3s ease;white-space:nowrap}
+  .index-row:hover .pv-spoiler{transform:rotate(4deg) translateX(-7px)}
+  .pv-peek{position:absolute;left:9px;bottom:8px;z-index:8;background:rgba(18,17,12,.88);color:#f2eee1;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700;padding:4px 10px;white-space:nowrap}
+  .pv-peek b{color:var(--yellow)}
+  @media(max-width:640px){.preview{height:172px}}
+
+  /* preview: vision cam */
+  .pv-vision .pv-scene{background:linear-gradient(#8fd3ee 0 42%,#6f9a52 42% 58%,#45453f 58% 100%)}
+  .pv-vision .pv-road{position:absolute;left:24%;right:24%;top:58%;bottom:0;background:#2e2e2a;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+  .pv-vision .pv-road::after{content:"";position:absolute;left:calc(50% - 2px);top:8%;bottom:0;width:4px;background:repeating-linear-gradient(#ffd23d 0 13px,transparent 13px 26px)}
+  .pv-person{position:absolute;left:17%;bottom:24%;width:34px;height:62px}
+  .pv-person::before{content:"";position:absolute;top:0;left:8px;width:18px;height:18px;border-radius:50%;background:#ffd9b3;border:2.5px solid #16150f}
+  .pv-person::after{content:"";position:absolute;top:21px;left:3px;width:28px;height:40px;border-radius:12px 12px 5px 5px;background:#2438ff;border:2.5px solid #16150f}
+  .pv-bottle{position:absolute;right:20%;bottom:20%;width:17px;height:44px;border-radius:5px 5px 7px 7px;background:#7fd4f7;border:2.5px solid #16150f}
+  .pv-bottle::before{content:"";position:absolute;top:-11px;left:3px;width:7px;height:9px;background:#ff4a1c;border:2px solid #16150f;border-bottom:none}
+  .pv-detbox{position:absolute;border:3px solid var(--lime);border-radius:4px;animation:bob 2.6s ease-in-out infinite;z-index:3}
+  .pv-detbox small{position:absolute;top:-21px;left:-3px;background:var(--lime);color:#16150f;border:2px solid #16150f;font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:700;padding:2px 6px;white-space:nowrap}
+  .pv-detbox.orange{border-color:var(--orange);animation-delay:.7s}
+  .pv-detbox.orange small{background:var(--orange);color:#fff}
+  .pv-rec{position:absolute;top:9px;left:10px;z-index:4;font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700;color:#fff;background:rgba(18,17,12,.72);padding:3px 9px;border-radius:999px}
+  .pv-rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px;animation:pulse 1.2s infinite}
+  .pv-corner{position:absolute;width:22px;height:22px;z-index:4;border-color:#fff;border-style:solid;border-width:0}
+  .pv-corner.tl{top:7px;left:7px;border-top-width:3.5px;border-left-width:3.5px;border-top-left-radius:7px}
+  .pv-corner.br{bottom:7px;right:7px;border-bottom-width:3.5px;border-right-width:3.5px;border-bottom-right-radius:7px}
+  .pv-scan{position:absolute;left:0;right:0;height:4px;top:-6px;background:var(--yellow);box-shadow:0 0 16px 4px rgba(255,199,0,.8);z-index:5;animation:pvScan 3.4s ease-in-out infinite}
+  @keyframes pvScan{0%,18%{top:-4%}62%,100%{top:104%}}
+
+  /* preview: neon lane */
+  .pv-neon .pv-scene{background:linear-gradient(#141a45 0 46%,#0b0e2a 46% 100%)}
+  .pv-neon .pv-scene::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(#2b3a9e,#2b3a9e) 6% 18%/13% 34% no-repeat,
+    linear-gradient(#3a2b7e,#3a2b7e) 84% 12%/12% 40% no-repeat,
+    radial-gradient(circle,#ffd23d 1.6px,transparent 1.8px) 0 0/34px 26px}
+  .pv-neon-road{position:absolute;left:14%;right:14%;top:42%;bottom:-4%;background:#1b1e3d;clip-path:polygon(36% 0,64% 0,100% 100%,0 100%)}
+  .pv-neon-road::before,.pv-neon-road::after{content:"";position:absolute;top:4%;bottom:0;width:4px;background:repeating-linear-gradient(#7fd4f7 0 14px,transparent 14px 28px);animation:pvLane .7s linear infinite}
+  .pv-neon-road::before{left:34%}.pv-neon-road::after{right:34%}
+  @keyframes pvLane{to{background-position-y:28px}}
+  .pv-cube{position:absolute;left:41%;bottom:15%;width:38px;height:38px;background:var(--orange);border:3px solid #16150f;border-radius:7px;z-index:3;box-shadow:5px 5px 0 rgba(0,0,0,.45);transition:left .4s cubic-bezier(.34,1.6,.64,1)}
+  .pv-cube::before{content:"";position:absolute;top:-13px;left:5px;width:32px;height:11px;background:#ff8a5c;border:3px solid #16150f;border-bottom:none;border-radius:6px 6px 0 0;transform:skewX(-32deg)}
+  .pv-cube::after{content:"";position:absolute;inset:8px;border:3px solid rgba(255,255,255,.85);border-radius:4px}
+  .index-row:hover .pv-cube{left:59%}
+  .pv-coin{position:absolute;width:19px;height:19px;border-radius:50%;background:var(--yellow);border:2.5px solid #16150f;z-index:3;animation:bob 1.9s ease-in-out infinite}
+  .pv-coin::after{content:"";position:absolute;inset:3.5px;border:2px solid rgba(22,21,15,.45);border-radius:50%}
+  .pv-block{position:absolute;right:15%;bottom:34%;width:34px;height:26px;background:#ff2e63;border:3px solid #16150f;border-radius:5px;z-index:2}
+  .pv-speed{position:absolute;top:9px;left:10px;z-index:4;font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700;color:#fff;background:rgba(10,10,26,.75);border:1.5px solid rgba(255,255,255,.7);padding:3px 9px;border-radius:999px}
+  .pv-speed b{color:var(--yellow)}
+
+  /* preview: kuis */
+  .pv-kuis .pv-scene{background:repeating-linear-gradient(45deg,#ffd9e8 0 18px,#ffc7dd 18px 36px)}
+  .pv-quiz-card{position:absolute;left:11%;right:11%;top:8%;background:#fffdf4;border:2.5px solid #16150f;border-radius:13px;box-shadow:5px 5px 0 rgba(22,21,15,.85);padding:9px 12px;transform:rotate(-2.4deg);transition:transform .35s cubic-bezier(.34,1.6,.64,1);color:#16150f}
+  .index-row:hover .pv-quiz-card{transform:rotate(1.2deg) translateY(-3px)}
+  .pv-quiz-card b{display:block;font-size:.84rem;line-height:1.22;letter-spacing:-.01em;margin-bottom:6px}
+  .pv-opt{display:block;border:2px solid #16150f;border-radius:999px;padding:2px 10px;font-family:"IBM Plex Mono",monospace;font-size:.63rem;font-weight:700;margin-top:4px;background:#e9e6dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-opt.right{background:var(--lime)}
+  .pv-opt .blur{filter:blur(3.5px);transition:filter .35s}
+  .index-row:hover .pv-opt .blur{filter:blur(0)}
+  .pv-qmark{position:absolute;right:5%;bottom:-8px;font-size:4.4rem;font-weight:800;line-height:1;color:var(--orange);-webkit-text-stroke:2.5px #16150f;transform:rotate(9deg);z-index:3}
+
+  /* preview: virtual pet bim */
+  .pv-pet .pv-scene{background:linear-gradient(#a5dcf2 0 64%,#8fce62 64% 100%)}
+  .pv-pet-sun{position:absolute;top:12px;left:13px;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:2.5px solid #16150f}
+  .pv-pet-face{position:absolute;left:50%;bottom:9%;width:104px;height:104px;margin-left:-52px;animation:petBob 2.8s ease-in-out infinite;transform-origin:50% 92%}
+  .index-row:hover .pv-pet-face{animation:petJump .5s cubic-bezier(.34,1.6,.64,1) 3}
+  .pv-pet-face .eye{transform-origin:center;transform-box:fill-box;animation:blink 4.4s infinite}
+  .pv-heart{position:absolute;color:#ff2e63;font-size:1.15rem;z-index:4;animation:floatUp 2.6s ease-out infinite}
+  .pv-heart.h2{animation-delay:1.3s;color:var(--orange)}
+
+  /* preview: mini piano */
+  .pv-piano .pv-scene{background:#241a12;padding:26px 12px 12px}
+  .pv-piano-brand{position:absolute;top:7px;left:12px;color:#c9a86a;font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.24em}
+  .pv-keys{position:relative;display:flex;height:100%;border-radius:0 0 8px 8px;overflow:hidden}
+  .pv-wkey{flex:1 1 0;background:linear-gradient(#fffdf4,#f1ead8);border-right:1.5px solid #8a8271;position:relative}
+  .pv-wkey:last-child{border-right:none}
+  .pv-wkey.hit{animation:pvKeyHit 2.4s ease-in-out infinite}
+  @keyframes pvKeyHit{0%,100%{background:linear-gradient(#fffdf4,#f1ead8)}12%,30%{background:linear-gradient(#ffe9a8,#ffd23d)}}
+  .pv-bkey{position:absolute;top:0;width:6.4%;height:58%;background:linear-gradient(#3a3a40,#101014);border:2px solid #000;border-top:none;border-radius:0 0 5px 5px;z-index:2;transform:translateX(-50%)}
+  .pv-note{position:absolute;top:16px;right:16%;color:var(--yellow);font-size:1.3rem;font-weight:800;z-index:4;animation:bob 2.2s ease-in-out infinite}
+  .pv-note.n2{right:7%;top:34px;color:var(--pink);font-size:1rem;animation-delay:.8s}
 
   /* project panels */
   .panel{background:var(--paper);border:2.5px solid var(--line);border-radius:22px;box-shadow:9px 9px 0 var(--shadow);overflow:hidden}
@@ -344,6 +434,30 @@
   .index-tile:nth-child(4){background:#2438ff;color:#fff}
   .index-tile:nth-child(5){background:#ff4a1c;color:#fff}
   .index-tile .tile-no{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+  .tile-preview{position:relative;display:block;height:74px;margin-top:14px;border:2.5px solid #16150f;border-radius:12px;overflow:hidden;background:#fffdf4;transition:transform .25s cubic-bezier(.34,1.5,.64,1)}
+  .index-tile:hover .tile-preview{transform:rotate(-1.4deg) scale(1.03)}
+  .tile-preview::before,.tile-preview::after{position:absolute;content:""}
+  /* 01 vision: kotak deteksi */
+  .index-tile:nth-child(1) .tile-preview{background:linear-gradient(#8fd3ee 0 45%,#45453f 45% 100%)}
+  .index-tile:nth-child(1) .tile-preview::before{left:16%;bottom:14%;width:34%;height:58%;border:3px solid var(--lime);border-radius:4px;animation:bob 2.6s ease-in-out infinite}
+  .index-tile:nth-child(1) .tile-preview::after{content:"orang 94%";left:13%;top:8px;background:var(--lime);color:#16150f;border:2px solid #16150f;font-family:"IBM Plex Mono",monospace;font-size:.58rem;font-weight:700;padding:2px 6px}
+  /* 02 neon: jalan + kubus */
+  .index-tile:nth-child(2) .tile-preview{background:#141a45}
+  .index-tile:nth-child(2) .tile-preview::before{left:18%;right:18%;top:34%;bottom:-6%;background:#1b1e3d;clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 2px #7fd4f7}
+  .index-tile:nth-child(2) .tile-preview::after{left:44%;bottom:16%;width:26px;height:26px;background:var(--orange);border:3px solid #16150f;border-radius:6px;transition:left .4s cubic-bezier(.34,1.6,.64,1)}
+  .index-tile:nth-child(2):hover .tile-preview::after{left:60%}
+  /* 03 kuis: tanda tanya */
+  .index-tile:nth-child(3) .tile-preview{background:repeating-linear-gradient(45deg,#fffdf4 0 16px,#ffe9f2 16px 32px)}
+  .index-tile:nth-child(3) .tile-preview::before{content:"?";right:10%;top:-6px;font-size:3.6rem;font-weight:800;line-height:1;color:var(--orange);-webkit-text-stroke:2px #16150f;transform:rotate(9deg)}
+  .index-tile:nth-child(3) .tile-preview::after{left:10%;top:18px;width:52%;height:12px;border:2px solid #16150f;border-radius:999px;background:var(--lime);box-shadow:0 20px 0 -2px #e9e6dd,0 20px 0 0 #16150f}
+  /* 04 pet bim: wajah mini */
+  .index-tile:nth-child(4) .tile-preview{background:linear-gradient(#a5dcf2 0 64%,#8fce62 64% 100%)}
+  .index-tile:nth-child(4) .tile-preview::before{left:50%;bottom:8%;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#ffd9b3;border:3px solid #16150f;box-shadow:inset 0 14px 0 -4px #2b2118;animation:petBob 2.8s ease-in-out infinite}
+  .index-tile:nth-child(4) .tile-preview::after{left:50%;bottom:34%;width:44px;height:18px;margin-left:-22px;border:3px solid #16150f;border-radius:8px;background:radial-gradient(circle at 25% 50%,#16150f 3px,transparent 3.6px),radial-gradient(circle at 75% 50%,#16150f 3px,transparent 3.6px)}
+  /* 05 piano: tuts mini */
+  .index-tile:nth-child(5) .tile-preview{background:repeating-linear-gradient(90deg,#fffdf4 0 calc(100%/9 - 1.5px),#8a8271 calc(100%/9 - 1.5px) calc(100%/9))}
+  .index-tile:nth-child(5) .tile-preview::before{inset:0;height:56%;background:repeating-linear-gradient(90deg,transparent 0 7%,#101014 7% 12.5%,transparent 12.5% 18%,#101014 18% 23.5%,transparent 23.5% 40%,#101014 40% 45.5%,transparent 45.5% 51%,#101014 51% 56.5%,transparent 56.5% 62%,#101014 62% 67.5%,transparent 67.5% 84%,#101014 84% 89.5%,transparent 89.5% 100%)}
+  .index-tile:nth-child(5) .tile-preview::after{content:"♪";right:8%;bottom:4px;color:var(--orange);font-size:1.25rem;font-weight:800;animation:bob 2.2s ease-in-out infinite}
   .index-tile h3{margin:16px 0 6px;font-size:1.28rem;line-height:1.12;letter-spacing:-.015em}
   .index-tile .tile-cat{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;opacity:.78}
   .index-tile .tile-go{margin-top:auto;padding-top:18px;font-weight:800;font-size:.95rem;white-space:nowrap}
@@ -541,7 +655,7 @@
       <span class="sec-num">01 / KATALOG</span>
       <h2>Katalog project yang bisa <span class="hl">dimainkan</span></h2>
     </div>
-    <p class="sec-desc reveal" style="margin-bottom:26px">Etalase isinya lima project — campuran riset asli dan eksperimen seru. Nggak usah mikir lama: pilih satu, tekan <b>Main sekarang</b>, dan kamu dibawa ke halaman khususnya sendiri biar mainnya lega.</p>
+    <p class="sec-desc reveal" style="margin-bottom:26px">Etalase isinya lima project — campuran riset asli dan eksperimen seru. Intip <b>spoiler kecilnya</b> dulu di tiap kartu, terus tekan <b>Main sekarang</b> buat dibawa ke halaman khususnya sendiri biar mainnya lega.</p>
     <div class="filters reveal" role="group" aria-label="Filter project">
       <button class="chip active" type="button" data-filter="all">Semua</button>
       <button class="chip" type="button" data-filter="ai">AI / Deep Learning</button>
@@ -553,27 +667,101 @@
       <a class="index-row" href="#/vision-cam" data-cat="ai">
         <span class="no">/01</span>
         <span><h3>Vision Cam</h3><p>Deteksi objek real-time pakai kameramu langsung di browser — sepupu dekat riset YOLO skripsiku.</p></span>
-        <span class="tag ai">COMPUTER VISION</span><span class="play-btn">▶ Main sekarang</span>
+        <span class="preview pv-vision" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-road"></span>
+            <span class="pv-person"></span><span class="pv-bottle"></span>
+            <span class="pv-detbox" style="left:15%;bottom:18%;width:22%;height:48%"><small>orang 94%</small></span>
+            <span class="pv-detbox orange" style="right:16%;bottom:16%;width:14%;height:38%"><small>botol 87%</small></span>
+            <span class="pv-rec"><i></i>REC</span>
+            <span class="pv-corner tl"></span><span class="pv-corner br"></span>
+            <span class="pv-scan"></span>
+          </span>
+          <span class="pv-spoiler">SPOILER DIKIT</span>
+          <span class="pv-peek">kameramu bisa <b>lihat</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag ai">COMPUTER VISION</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
       <a class="index-row" href="#/neon-lane" data-cat="game">
         <span class="no">/02</span>
         <span><h3>Neon Lane — Game 3D</h3><p>Runner tiga jalur pakai Three.js. Kumpulkan koin, lompat, jangan nabrak.</p></span>
-        <span class="tag game">GAME 3D</span><span class="play-btn">▶ Main sekarang</span>
+        <span class="preview pv-neon" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-neon-road"></span>
+            <span class="pv-block"></span>
+            <span class="pv-coin" style="left:30%;bottom:52%"></span>
+            <span class="pv-coin" style="left:62%;bottom:38%;animation-delay:.6s"></span>
+            <span class="pv-cube"></span>
+            <span class="pv-speed">SKOR <b>???</b></span>
+          </span>
+          <span class="pv-spoiler">SPOILER DIKIT</span>
+          <span class="pv-peek">kubusnya <b>ngebut</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag game">GAME 3D</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
       <a class="index-row" href="#/kuis" data-cat="web">
         <span class="no">/03</span>
         <span><h3>Kuis Ngakak &amp; Umum</h3><p>Tebak-tebakan ala Cak Lontong + pengetahuan umum buat semua orang. Plus timer fokus.</p></span>
-        <span class="tag web">KUIS SERU</span><span class="play-btn">▶ Main sekarang</span>
+        <span class="preview pv-kuis" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-quiz-card">
+              <b>Kenapa ayam berkokok matanya merem?</b>
+              <span class="pv-opt">A. Silau kena matahari</span>
+              <span class="pv-opt right">B. <span class="blur">Sudah hafal teksnya</span> ✓</span>
+            </span>
+            <span class="pv-qmark">?</span>
+          </span>
+          <span class="pv-spoiler">SPOILER DIKIT</span>
+          <span class="pv-peek">jawabannya <b>ngawur</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag web">KUIS SERU</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
       <a class="index-row" href="#/virtual-pet-bim" data-cat="game">
         <span class="no">/04</span>
         <span><h3>Virtual Pet Bim</h3><p>Maskot kecil yang bisa dikasih makan, diajak main, dielus, dan disuruh tidur siang.</p></span>
-        <span class="tag game">VIRTUAL PET</span><span class="play-btn">▶ Main sekarang</span>
+        <span class="preview pv-pet" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-pet-sun"></span>
+            <svg class="pv-pet-face" viewBox="0 0 200 200" aria-hidden="true">
+              <ellipse cx="100" cy="168" rx="52" ry="32" fill="#2438ff" stroke="#16150f" stroke-width="5"/>
+              <path d="M66 156 q34 18 68 0 l-4 26 q-30 12 -60 0z" fill="#ffc700" stroke="#16150f" stroke-width="4"/>
+              <circle cx="100" cy="86" r="60" fill="#ffd9b3" stroke="#16150f" stroke-width="5"/>
+              <path d="M42 80 q-4 -52 58 -56 q62 4 58 56 q-9 -28 -28 -33 q4 10 1 16 q-15 -19 -36 -18 q-33 1 -42 22 q-6 9 -11 13z" fill="#2b2118" stroke="#16150f" stroke-width="4"/>
+              <ellipse cx="64" cy="112" rx="11" ry="7" fill="#ff9ec4"/>
+              <ellipse cx="136" cy="112" rx="11" ry="7" fill="#ff9ec4"/>
+              <g class="eye"><circle cx="76" cy="94" r="6" fill="#16150f"/><circle cx="78" cy="91" r="2" fill="#fff"/></g>
+              <g class="eye"><circle cx="124" cy="94" r="6" fill="#16150f"/><circle cx="126" cy="91" r="2" fill="#fff"/></g>
+              <g fill="none" stroke="#16150f" stroke-width="5">
+                <rect x="56" y="78" width="40" height="32" rx="11"/>
+                <rect x="104" y="78" width="40" height="32" rx="11"/>
+                <path d="M96 88 q4 -5 8 0"/>
+              </g>
+              <path d="M84 122 q16 14 32 0" fill="none" stroke="#16150f" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <span class="pv-heart" style="left:22%;top:38%">♥</span>
+            <span class="pv-heart h2" style="right:20%;top:30%">♥</span>
+          </span>
+          <span class="pv-spoiler">SPOILER DIKIT</span>
+          <span class="pv-peek">Bim lagi <b>nunggu dielus</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag game">VIRTUAL PET</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
       <a class="index-row" href="#/mini-piano" data-cat="lab">
         <span class="no">/05</span>
         <span><h3>Mini Piano</h3><p>Tuts putih dan hitam lengkap dua oktaf lebih — klik, sentuh, atau main pakai keyboard.</p></span>
-        <span class="tag lab">WEB AUDIO</span><span class="play-btn">▶ Main sekarang</span>
+        <span class="preview pv-piano" aria-hidden="true">
+          <span class="pv-scene">
+            <span class="pv-piano-brand">ADEN &amp; CO.</span>
+            <span class="pv-keys">
+              <span class="pv-wkey"></span><span class="pv-wkey hit" style="animation-delay:0s"></span><span class="pv-wkey"></span><span class="pv-wkey hit" style="animation-delay:.6s"></span><span class="pv-wkey"></span><span class="pv-wkey hit" style="animation-delay:1.2s"></span><span class="pv-wkey"></span><span class="pv-wkey hit" style="animation-delay:1.8s"></span><span class="pv-wkey"></span><span class="pv-wkey"></span>
+              <span class="pv-bkey" style="left:10%"></span><span class="pv-bkey" style="left:20%"></span><span class="pv-bkey" style="left:40%"></span><span class="pv-bkey" style="left:50%"></span><span class="pv-bkey" style="left:60%"></span><span class="pv-bkey" style="left:80%"></span><span class="pv-bkey" style="left:90%"></span>
+            </span>
+            <span class="pv-note">♪</span><span class="pv-note n2">♫</span>
+          </span>
+          <span class="pv-spoiler">SPOILER DIKIT</span>
+          <span class="pv-peek">tutsnya <b>beneran bunyi</b> →</span>
+        </span>
+        <span class="row-cta"><span class="tag lab">WEB AUDIO</span><span class="play-btn">▶ Main sekarang</span></span>
       </a>
     </div>
   </section>  <!-- TENTANG -->
@@ -610,30 +798,35 @@
     <nav class="catalog-index reveal" aria-label="Indeks katalog project 01 sampai 05">
       <a class="index-tile" href="#/vision-cam">
         <span class="tile-no">01</span>
+        <span class="tile-preview" aria-hidden="true"></span>
         <h3>Vision Cam</h3>
         <span class="tile-cat">DETEKSI REAL-TIME</span>
         <span class="tile-go">Main sekarang →</span>
       </a>
       <a class="index-tile" href="#/neon-lane">
         <span class="tile-no">02</span>
+        <span class="tile-preview" aria-hidden="true"></span>
         <h3>Neon Lane</h3>
         <span class="tile-cat">GAME 3D · THREE.JS</span>
         <span class="tile-go">Main sekarang →</span>
       </a>
       <a class="index-tile" href="#/kuis">
         <span class="tile-no">03</span>
+        <span class="tile-preview" aria-hidden="true"></span>
         <h3>Kuis Ngakak &amp; Umum</h3>
         <span class="tile-cat">KUIS SERU · TIMER FOKUS</span>
         <span class="tile-go">Main sekarang →</span>
       </a>
       <a class="index-tile" href="#/virtual-pet-bim">
         <span class="tile-no">04</span>
+        <span class="tile-preview" aria-hidden="true"></span>
         <h3>Virtual Pet Bim</h3>
         <span class="tile-cat">MASKOT HIDUP</span>
         <span class="tile-go">Main sekarang →</span>
       </a>
       <a class="index-tile" href="#/mini-piano">
         <span class="tile-no">05</span>
+        <span class="tile-preview" aria-hidden="true"></span>
         <h3>Mini Piano</h3>
         <span class="tile-cat">TUTS LENGKAP · WEB AUDIO</span>
         <span class="tile-go">Main sekarang →</span>
