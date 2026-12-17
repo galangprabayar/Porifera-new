@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio interaktif Aden — Vision Cam deteksi objek real-time, game 3D Neon Lane, kuis ngakak, Virtual Pet Bim, dan mini piano yang bisa dimainkan langsung." />
+<link rel="icon" href="data:," />
+<title>Virtual Pet Bim — Aden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="../assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../">ADEN<sup>®</sup></a>
+    <nav aria-label="Navigasi utama">
+      <a href="../#project">Katalog</a>
+      <a href="../vision-cam/">Vision Cam</a>
+      <a href="../neon-lane/">Game 3D</a>
+      <a href="../kuis-ngakak/">Kuis</a>
+      <a href="../virtual-pet-bim/">Pet Bim</a>
+      <a href="../mini-piano/">Piano</a>
+      <a href="../#kontak">Kontak</a>
+    </nav>
+    <span class="clock" id="clock" title="Waktu Semarang">--:--:-- WIB</span>
+    <button id="themeBtn" type="button" aria-label="Ganti tema gelap terang">☾ Gelap</button>
+  </div>
+</header>
+
+<div class="view active" id="view-virtual-pet-bim">
+  <main class="wrap page">
+    <div class="backbar">
+      <a class="back-btn" href="../">← Balik ke katalog</a>
+      <span class="sec-num">04 / VIRTUAL PET</span>
+    </div>
+    <div class="sec-head">
+      <h2>Virtual Pet <span class="hl">Bim.</span></h2>
+    </div>
+    <p class="sec-desc" style="margin-bottom:26px">Ini Bim, maskot kecil penghuni portofolio ini. Kasih dia makan, ajak main bola, elus kepalanya, atau suruh tidur siang. Mood-nya berubah tergantung cara kamu memperlakukannya.</p>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+        <span class="title">virtual-pet-bim — jangan lupa dikasih makan</span>
+        <span class="live">● BIM HIDUP</span>
+      </div>
+      <div class="split">
+        <div class="pet-stage" id="petStage">
+          <div class="pet-sun" aria-hidden="true"></div>
+          <div class="pet-cloud" style="top:34px;left:7%" aria-hidden="true"></div>
+          <div class="pet-cloud" style="top:86px;right:16%;animation-delay:-12s" aria-hidden="true"></div>
+          <div>
+            <div class="speech" id="petSpeech">Halo! Aku Bim. Elus aku dong, atau kasih makan juga boleh hehe.</div>
+            <div class="pet-wrap" id="petWrap">
+              <span class="pet-zzz" aria-hidden="true">Z z z</span>
+              <button id="petBtn" type="button" aria-label="Elus Bim">
+                <svg id="petSvg" viewBox="0 0 320 320" role="img" aria-label="Bim, maskot kecil berkacamata">
+                  <!-- badan -->
+                  <ellipse cx="160" cy="252" rx="86" ry="58" fill="#2438ff"/>
+                  <ellipse cx="160" cy="252" rx="86" ry="58" fill="none" stroke="#16150f" stroke-width="5"/>
+                  <path d="M104 232 q56 30 112 0 l-6 44 q-50 20 -100 0 z" fill="#ffc700" stroke="#16150f" stroke-width="4"/>
+                  <!-- tangan -->
+                  <circle cx="74" cy="244" r="20" fill="#ffd9b3" stroke="#16150f" stroke-width="5"/>
+                  <circle cx="246" cy="244" r="20" fill="#ffd9b3" stroke="#16150f" stroke-width="5"/>
+                  <!-- kaki -->
+                  <ellipse cx="116" cy="306" rx="30" ry="13" fill="#ff4a1c" stroke="#16150f" stroke-width="4"/>
+                  <ellipse cx="204" cy="306" rx="30" ry="13" fill="#ff4a1c" stroke="#16150f" stroke-width="4"/>
+                  <!-- kepala -->
+                  <circle cx="160" cy="138" r="96" fill="#ffd9b3" stroke="#16150f" stroke-width="5"/>
+                  <!-- rambut -->
+                  <path d="M66 128 q-6 -82 94 -88 q100 6 94 88 q-14 -44 -44 -52 q6 16 2 26 q-24 -30 -58 -28 q-52 2 -66 34 q-10 14 -22 20z" fill="#2b2118" stroke="#16150f" stroke-width="4"/>
+                  <!-- telinga -->
+                  <circle cx="65" cy="150" r="15" fill="#ffd9b3" stroke="#16150f" stroke-width="4"/>
+                  <circle cx="255" cy="150" r="15" fill="#ffd9b3" stroke="#16150f" stroke-width="4"/>
+                  <!-- pipi -->
+                  <ellipse cx="102" cy="178" rx="17" ry="10" fill="#ff9ec4" opacity=".85"/>
+                  <ellipse cx="218" cy="178" rx="17" ry="10" fill="#ff9ec4" opacity=".85"/>
+                  <!-- mata -->
+                  <g class="eye"><circle cx="122" cy="150" r="9" fill="#16150f"/><circle cx="125" cy="146" r="3" fill="#fff"/></g>
+                  <g class="eye"><circle cx="198" cy="150" r="9" fill="#16150f"/><circle cx="201" cy="146" r="3" fill="#fff"/></g>
+                  <!-- kacamata -->
+                  <g fill="none" stroke="#16150f" stroke-width="5">
+                    <rect x="92" y="126" width="60" height="48" rx="16"/>
+                    <rect x="168" y="126" width="60" height="48" rx="16"/>
+                    <path d="M152 142 q8 -7 16 0"/>
+                    <path d="M92 140 l-24 -8 M228 140 l24 -8"/>
+                  </g>
+                  <!-- hidung + mulut -->
+                  <path d="M160 164 q5 7 -2 11" fill="none" stroke="#16150f" stroke-width="4" stroke-linecap="round"/>
+                  <path id="petMouth" d="M136 192 q24 20 48 0" fill="none" stroke="#16150f" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="pet-shadow" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="pet-ball" id="petBall" aria-hidden="true"></div>
+        </div>
+        <div class="side">
+          <h3>Keadaan Bim</h3>
+          <p><span class="mood-chip" id="petMood">mood: senang</span></p>
+          <div class="stat-row">
+            <div class="stat-head">Kenyang <span id="statFullVal">70%</span></div>
+            <div class="stat-track"><div class="stat-fill" id="statFull" style="width:70%;background:var(--orange)"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head">Energi <span id="statEnergyVal">80%</span></div>
+            <div class="stat-track"><div class="stat-fill" id="statEnergy" style="width:80%;background:var(--yellow)"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head">Senang <span id="statHappyVal">75%</span></div>
+            <div class="stat-track"><div class="stat-fill" id="statHappy" style="width:75%;background:var(--pink)"></div></div>
+          </div>
+          <div class="pet-actions">
+            <button class="pet-action" id="feedBtn" type="button" style="background:var(--lime)">🍜 Kasih makan</button>
+            <button class="pet-action" id="playBtn" type="button" style="background:var(--yellow)">⚽ Ajak main</button>
+            <button class="pet-action" id="petPetBtn" type="button" style="background:var(--pink)">🤲 Elus Bim</button>
+            <button class="pet-action" id="sleepBtn" type="button" style="background:#bcd7ff">🌙 Tidur siang</button>
+          </div>
+          <p class="note" style="margin-top:20px">Statistik Bim berubah pelan-pelan seiring waktu selama halaman ini dibuka. Kalau dia lapar atau ngantuk, dia bakal bilang sendiri — dengarkan ya.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/virtual-pet-bim.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio interaktif Aden — Vision Cam deteksi objek real-time, game 3D Neon Lane, kuis ngakak, Virtual Pet Bim, dan mini piano yang bisa dimainkan langsung." />
+<link rel="icon" href="data:," />
+<title>Kuis Ngakak & Umum — Aden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="../assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../">ADEN<sup>®</sup></a>
+    <nav aria-label="Navigasi utama">
+      <a href="../#project">Katalog</a>
+      <a href="../vision-cam/">Vision Cam</a>
+      <a href="../neon-lane/">Game 3D</a>
+      <a href="../kuis-ngakak/">Kuis</a>
+      <a href="../virtual-pet-bim/">Pet Bim</a>
+      <a href="../mini-piano/">Piano</a>
+      <a href="../#kontak">Kontak</a>
+    </nav>
+    <span class="clock" id="clock" title="Waktu Semarang">--:--:-- WIB</span>
+    <button id="themeBtn" type="button" aria-label="Ganti tema gelap terang">☾ Gelap</button>
+  </div>
+</header>
+
+<div class="view active" id="view-kuis">
+  <main class="wrap page">
+    <div class="backbar">
+      <a class="back-btn" href="../">← Balik ke katalog</a>
+      <span class="sec-num">03 / KUIS &amp; TIMER FOKUS</span>
+    </div>
+  <!-- BELAJAR -->
+  <section id="belajar" style="padding-top:0">
+    <div class="sec-head reveal">
+      <span class="sec-num">03 / KUIS SERU</span>
+      <h2>Kuis ngakak, <span class="hl">jangan mikir keras.</span></h2>
+    </div>
+    <div class="duo">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+          <span class="title">tebak-tebakan — mikir santai aja</span>
+          <span class="live">SKOR <span id="quizScore">0</span></span>
+        </div>
+        <div class="quiz-body">
+          <p class="note" style="margin:0 0 16px;font-size:.86rem">Soalnya buat semua orang — tebak-tebakan ngawur tapi masuk akal, sama pengetahuan umum. Yang penting berani nebak dulu.</p>
+          <div class="filters" style="margin-bottom:18px" role="group" aria-label="Mode kuis">
+            <button class="chip active" type="button" data-topic="ngakak">Ala Cak Lontong</button>
+            <button class="chip" type="button" data-topic="umum">Pengetahuan Umum</button>
+            <button class="chip" type="button" data-topic="indo">Indonesia &amp; Sehari-hari</button>
+          </div>
+          <div class="quiz-top">
+            <span class="mono" id="quizStep" style="font-size:.82rem;font-weight:700">Soal 1/8</span>
+            <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+          </div>
+          <p class="quiz-q" id="quizQ"></p>
+          <div id="quizOpts"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          <button class="btn primary hidden" id="quizNext" type="button">Soal berikutnya →</button>
+          <button class="btn orange hidden" id="quizRestart" type="button">↺ Main lagi</button>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-head">
+          <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+          <span class="title">timer-fokus</span>
+          <span class="live" id="timerState">SIAP</span>
+        </div>
+        <svg class="timer-ring" viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="bgc" cx="75" cy="75" r="64"></circle>
+          <circle class="fgc" id="timerRing" cx="75" cy="75" r="64" stroke-dasharray="402" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="timer-face" id="timerFace">25:00</div>
+        <div class="timer-label">satu sesi fokus, satu hal kecil selesai</div>
+        <div class="center-row">
+          <button class="chip" type="button" data-min="5">5 mnt</button>
+          <button class="chip" type="button" data-min="15">15 mnt</button>
+          <button class="chip active" type="button" data-min="25">25 mnt</button>
+        </div>
+        <div class="center-row">
+          <button class="btn orange" id="timerToggle" type="button">▶ Mulai fokus</button>
+          <button class="btn" id="timerReset" type="button">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/quiz.js"></script>
+</body>
+</html>

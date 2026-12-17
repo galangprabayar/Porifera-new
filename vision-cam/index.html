@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio interaktif Aden — Vision Cam deteksi objek real-time, game 3D Neon Lane, kuis ngakak, Virtual Pet Bim, dan mini piano yang bisa dimainkan langsung." />
+<link rel="icon" href="data:," />
+<title>Vision Cam — Aden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="../assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../">ADEN<sup>®</sup></a>
+    <nav aria-label="Navigasi utama">
+      <a href="../#project">Katalog</a>
+      <a href="../vision-cam/">Vision Cam</a>
+      <a href="../neon-lane/">Game 3D</a>
+      <a href="../kuis-ngakak/">Kuis</a>
+      <a href="../virtual-pet-bim/">Pet Bim</a>
+      <a href="../mini-piano/">Piano</a>
+      <a href="../#kontak">Kontak</a>
+    </nav>
+    <span class="clock" id="clock" title="Waktu Semarang">--:--:-- WIB</span>
+    <button id="themeBtn" type="button" aria-label="Ganti tema gelap terang">☾ Gelap</button>
+  </div>
+</header>
+
+<div class="view active" id="view-vision-cam">
+  <main class="wrap page">
+    <div class="backbar">
+      <a class="back-btn" href="../">← Balik ke katalog</a>
+      <span class="sec-num">01 / COMPUTER VISION</span>
+    </div>
+    <div class="sec-head">
+      <h2>Vision Cam, <span class="hl lime">kamera yang bisa lihat.</span></h2>
+    </div>
+    <p class="sec-desc" style="margin-bottom:26px">Nyalakan kameramu dan biarkan AI mengenali benda di depan lensa secara <b>real-time</b> — orang, motor, botol, kucing, dan puluhan benda lain, lengkap dengan kotak dan skor keyakinannya.</p>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="dot3"><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--lime)"></i></span>
+        <span class="title">vision-cam — deteksi objek real-time</span>
+        <span class="live">● PROSES LOKAL DI BROWSER</span>
+      </div>
+      <div class="split">
+        <div>
+          <div class="vision-stage" id="visionStage">
+            <video id="visionVideo" playsinline muted></video>
+            <img class="photo" id="visionPhoto" alt="Foto yang kamu unggah untuk dideteksi" />
+            <canvas id="visionCanvas"></canvas>
+            <div class="vision-empty" id="visionEmpty">
+              <div>
+                <span class="cam-ico" aria-hidden="true">📷</span>
+                <h3>Kamera belum nyala</h3>
+                <p>Tekan tombol di bawah, izinkan akses kamera, lalu arahkan ke benda apa pun. Nggak mau pakai kamera? Unggah foto aja, tetap bisa dideteksi.</p>
+              </div>
+            </div>
+            <span class="vision-status" id="visionStatus"><i></i>SIAP</span>
+          </div>
+          <div class="controls">
+            <button class="btn primary" id="camStartBtn" type="button" style="padding:11px 22px">▶ Nyalakan kamera</button>
+            <button class="btn hidden" id="camStopBtn" type="button" style="padding:11px 22px">■ Matikan kamera</button>
+            <label class="upload-label" for="photoInput">⬆ Unggah foto</label>
+            <input type="file" id="photoInput" accept="image/*" class="hidden" />
+          </div>
+        </div>
+        <div class="side">
+          <h3>Yang lagi dilihat AI</h3>
+          <p id="visionHint">Belum ada yang terdeteksi. Nyalakan kamera atau unggah foto, nanti daftar bendanya muncul di sini.</p>
+          <div class="detect-list" id="detectList" aria-live="polite"></div>
+          <div class="steps">
+            <div><b>01</b><span><strong>Izin dulu</strong> — browser akan minta izin kamera. Tanpa izinmu, kamera nggak akan pernah nyala.</span></div>
+            <div><b>02</b><span><strong>Diproses lokal</strong> — video dianalisis langsung di perangkatmu dan <strong>tidak dikirim ke server mana pun</strong>.</span></div>
+            <div><b>03</b><span><strong>Kotak + skor</strong> — tiap benda diberi kotak, nama dalam Bahasa Indonesia, dan persentase keyakinan model.</span></div>
+          </div>
+          <div class="tags"><span>TensorFlow.js</span><span>COCO-SSD</span><span>getUserMedia</span><span>Real-time</span></div>
+          <p class="note">* Jujur-jujuran: ini memakai model deteksi objek umum (COCO-SSD) yang jalan di browser, <strong>bukan</strong> model YOLOv11s skripsiku — model skripsi itu khusus kerusakan jalan dan belum dikonversi ke format web. Anggap ini demo rasa dari dunia computer vision yang lagi aku tekuni.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/vision-cam.js"></script>
+</body>
+</html>
